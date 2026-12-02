@@ -157,7 +157,7 @@ requestAnimationFrame(frame);
 const cv=document.getElementById('web');
 if(cv){
 const cx=cv.getContext('2d');
-const COLS=[[255,196,140],[255,142,114],[229,72,127],[155,61,214],[90,63,217]];
+const COLS=[[175,195,255],[125,155,255],[85,115,245],[90,63,217],[118,72,232]];
 let W=0,H=0,dpr=1,pts=[],mx=-9999,my=-9999,lx=-9999,ly=-9999,active=false,last=0,I=0,tgt=0,touching=false;
 const touch=matchMedia('(hover: none)').matches;
 /* phones change height while the address bar hides on scroll: keep the same web then, only rebuild it when the width really changes */
@@ -195,7 +195,7 @@ function draw(now){
  I+=(T-I)*(T>I?.12:.05);if(I<.003&&T===0)I=0;
  active=I>0;
  // backlight that follows the cursor / finger, fading in and out
- if(active){const g=cx.createRadialGradient(lx,ly,0,lx,ly,360);g.addColorStop(0,`rgba(229,72,127,${.16*I})`);g.addColorStop(.45,`rgba(155,61,214,${.09*I})`);g.addColorStop(1,'rgba(90,63,217,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+ if(active){const g=cx.createRadialGradient(lx,ly,0,lx,ly,360);g.addColorStop(0,`rgba(90,120,255,${.17*I})`);g.addColorStop(.45,`rgba(90,63,217,${.10*I})`);g.addColorStop(1,'rgba(60,50,200,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
  for(const p of pts){
   if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20}
   p.dx=p.x;p.dy=p.y;
