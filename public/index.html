@@ -32,10 +32,10 @@
 /* Z99 homepage redesign (Dec 2026). VOICE occasion, hushed: the Z99 carousel theme ("wow, without noise") on the site's own content
    IDEA a dark venue before the show; light lands on surfaces, the words sit quietly underneath
    PICTURE the colour-blend Z99 logo on black, then the studio's real shows as cinematic panels
-   COLOUR night #050819, ivory #F3EEE6, mist #A9A3B5, ember #FF7A3D, violet #2E3C9C, signal #28358A
+   COLOUR night #050819, ivory #F3EEE6, mist #A9A3B5, ember #4FB3E8, violet #2E3C9C, signal #28358A
    TYPE Sora 600 headlines, Sora 300 text, wide-tracked ember labels
    LAYOUT laptop: centred hero, then left-aligned sections on a 1240 grid; phone: one column in the same order */
-:root{color-scheme:dark;--night:#050819;--ivory:#F3EEE6;--mist:#B9C0D6;--ember:#FF7A3D;--violet:#2E3C9C;--signal:#28358A;--line:rgba(243,238,230,.13);--grad:linear-gradient(90deg,#D9642F,#B8467F 45%,#2E3C9C 65%,#28358A)}
+:root{color-scheme:dark;--night:#050819;--ivory:#F3EEE6;--mist:#B9C0D6;--ember:#4FB3E8;--violet:#2E3C9C;--signal:#28358A;--line:rgba(243,238,230,.13);--grad:linear-gradient(90deg,#2BA3D4,#3474CF 45%,#2E3C9C 65%,#28358A)}
 *{box-sizing:border-box;min-width:0;margin:0}
 [hidden]{display:none!important}
 html{overflow-x:clip;scroll-behavior:smooth}
@@ -123,17 +123,17 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .screen .cap{position:absolute;left:18px;bottom:16px;z-index:2;font-size:13px;background:rgba(5,8,25,.7);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
 .steps{list-style:none;padding:0 0 0 30px;position:relative}
 .steps:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.steps .bar{position:absolute;left:5px;top:8px;width:2px;height:0;background:var(--grad);background:linear-gradient(#FF7A3D,#2E3C9C,#28358A);transition:height .5s}
+.steps .bar{position:absolute;left:5px;top:8px;width:2px;height:0;background:var(--grad);background:linear-gradient(#4FB3E8,#2E3C9C,#28358A);transition:height .5s}
 .step{position:relative;min-height:46vh;padding-block:6px 40px;cursor:pointer;opacity:.45;transition:opacity .4s}
 .step.on{opacity:1}
 .step:before{content:"";position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--night);border:2px solid var(--mist);transition:background .4s,border-color .4s}
-.step.on:before{background:var(--ember);border-color:var(--ember);box-shadow:0 0 16px rgba(255,122,61,.7)}
+.step.on:before{background:var(--ember);border-color:var(--ember);box-shadow:0 0 16px rgba(70,170,230,.7)}
 .step .lab{display:block;font-size:11px}
 .step h3{font-size:clamp(24px,2.4vw,32px);margin-top:10px}
 .step p{color:var(--mist);font-size:16px;margin-top:10px;max-width:28em}
 .step img{display:none}
 .card{transform-style:preserve-3d;transition:transform .35s}
-.card .glare{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,122,61,.28),rgba(46,60,156,.16) 40%,transparent 70%);mix-blend-mode:screen}
+.card .glare{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(70,170,230,.28),rgba(46,60,156,.16) 40%,transparent 70%);mix-blend-mode:screen}
 .card:hover .glare{opacity:1}
 .tip{margin-top:26px;font-size:13px;color:var(--mist);opacity:.8}
 @media(hover:none){.tip{display:none}}
@@ -181,7 +181,7 @@ footer small{color:var(--mist);font-size:13px}
 .clips.angles{grid-template-columns:repeat(2,minmax(0,1fr))}
 .clips.angles .tile{aspect-ratio:4/3}
 .tile{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#03050f;cursor:pointer;color:var(--ivory);font:400 12px Sora;transition:border-color .25s,transform .25s}
-.tile:hover{border-color:rgba(255,122,61,.7);transform:translateY(-2px)}
+.tile:hover{border-color:rgba(70,170,230,.7);transform:translateY(-2px)}
 .tile video{width:100%;height:100%;object-fit:cover;display:block}
 .tile span{position:absolute;left:8px;bottom:8px;background:rgba(5,8,25,.72);border-radius:999px;padding:4px 10px}
 .lb{position:fixed;inset:0;z-index:60;background:rgba(2,4,14,.92);display:grid;place-items:center;padding:max(5vw,16px)}
@@ -296,6 +296,6 @@ footer small{color:var(--mist);font-size:13px}
  <div class="row"><a class="btn b1" href="https://wa.me/201206049448">Message us on WhatsApp</a></div></div></section>
 <footer class="g"><div class="w"><span class="sign">MAKE IMAGINATION <b>HAPPEN</b></span><small>© 2026 Z99 Creative Studio · Cairo</small></div></footer>
 
-<script src="home.js?v=5"></script>
+<script src="home.js?v=6"></script>
 </body>
 </html>
