@@ -151,4 +151,47 @@ img.onload=()=>{build();if(reduce)for(let i=0;i<40;i++)dab(W*(.1+.8*i/40),H*(.45
 const ro=new ResizeObserver(()=>{px=py=null;build()});ro.observe(box);
 requestAnimationFrame(frame);
 
+
+/* interactive web + backlight: a moving net of points in the brand colours that bends toward the cursor, with a soft light following it */
+{
+const cv=document.getElementById('web');
+if(cv){
+const cx=cv.getContext('2d');
+const COLS=[[255,196,140],[255,142,114],[229,72,127],[155,61,214],[90,63,217]];
+let W=0,H=0,dpr=1,pts=[],mx=-9999,my=-9999,lx=-9999,ly=-9999,active=false,last=0;
+const touch=matchMedia('(hover: none)').matches;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
+ const n=Math.round(Math.min(130,Math.max(45,W*H/14000)));pts=[];
+ for(let i=0;i<n;i++){const c=COLS[i%COLS.length];pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,c})}}
+size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;active=true;last=performance.now()},{passive:true});
+addEventListener('pointerleave',()=>{active=false});
+const LINK=150,PULL=220;
+function draw(now){
+ cx.clearRect(0,0,W,H);
+ if(active&&now-last>4000)active=false;
+ if(lx<-999){lx=mx;ly=my}else{lx+=(mx-lx)*.12;ly+=(my-ly)*.12}
+ // backlight that follows the cursor
+ if(active){const g=cx.createRadialGradient(lx,ly,0,lx,ly,360);g.addColorStop(0,'rgba(229,72,127,.16)');g.addColorStop(.45,'rgba(155,61,214,.09)');g.addColorStop(1,'rgba(90,63,217,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+ for(const p of pts){
+  if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20}
+  p.dx=p.x;p.dy=p.y;
+  if(active){const ddx=lx-p.x,ddy=ly-p.y,d=Math.hypot(ddx,ddy);if(d<PULL){const f=(1-d/PULL)*.35;p.dx=p.x+ddx*f;p.dy=p.y+ddy*f}}
+ }
+ cx.lineWidth=1;
+ for(let i=0;i<pts.length;i++){const a=pts[i];
+  for(let j=i+1;j<pts.length;j++){const b=pts[j];const d=Math.hypot(a.dx-b.dx,a.dy-b.dy);if(d>LINK)continue;
+   let al=(1-d/LINK)*.22;
+   if(active){const m=Math.hypot((a.dx+b.dx)/2-lx,(a.dy+b.dy)/2-ly);if(m<PULL)al+= (1-m/PULL)*.45}
+   const c=a.c;cx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${al})`;cx.beginPath();cx.moveTo(a.dx,a.dy);cx.lineTo(b.dx,b.dy);cx.stroke()}
+ }
+ for(const p of pts){let r=1.6,al=.55;if(active){const m=Math.hypot(p.dx-lx,p.dy-ly);if(m<PULL){r+=(1-m/PULL)*2.2;al=.55+(1-m/PULL)*.45}}
+  cx.fillStyle=`rgba(${p.c[0]},${p.c[1]},${p.c[2]},${al})`;cx.beginPath();cx.arc(p.dx,p.dy,r,0,6.283);cx.fill()}
+ if(!reduce||active)requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+if(reduce)addEventListener('pointermove',()=>requestAnimationFrame(draw),{passive:true});
+}
+}
+
 }
