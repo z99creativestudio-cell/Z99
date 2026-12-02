@@ -113,7 +113,7 @@ function drawSplat(S,now){
 function splLoop(now){sx.clearRect(0,0,spl.width,spl.height);
  splats=splats.filter(S=>drawSplat(S,now));
  if(splats.length)requestAnimationFrame(splLoop);else{splRun=false;sx.clearRect(0,0,spl.width,spl.height)}}
-addEventListener('click',e=>{if(e.target.closest('a,button,.card,.step,.cbox,.disc img,.screen,.cine img,.hv,.tile,.lb'))return;if(getSelection().toString())return;splash(e.clientX,e.clientY)});
+/* click now drives the web pulse + knot below instead of the paint splash */
 
 /* light up the palace */
 const box=document.getElementById('cb'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
@@ -166,9 +166,17 @@ function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c
 size();addEventListener('resize',size);
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;active=true;last=performance.now()},{passive:true});
 addEventListener('pointerleave',()=>{active=false});
-const LINK=150,PULL=220;
+const LINK=150,PULL=220,KNOT=280;
+/* click: the nearby web snaps tight into a knot and springs back, while a ring of light runs out through the lines (peach near, indigo far) */
+let hits=[];
+function mix(t){t=Math.max(0,Math.min(1,t))*(COLS.length-1);const i=Math.min(COLS.length-2,Math.floor(t)),f=t-i,a=COLS[i],b=COLS[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}
+addEventListener('click',e=>{if(e.target.closest('a,button,.card,.step,.cbox,.disc img,.screen,.cine img,.hv,.tile,.lb'))return;if(getSelection().toString())return;
+ hits.push({x:e.clientX,y:e.clientY,t0:performance.now(),R:Math.hypot(Math.max(e.clientX,W-e.clientX),Math.max(e.clientY,H-e.clientY))});if(hits.length>4)hits.shift();
+ if(reduce)requestAnimationFrame(draw)});
+function knotAmt(t){if(t<110)return t/110;t-=110;return Math.exp(-t/320)*Math.cos(t/105)}
 function draw(now){
  cx.clearRect(0,0,W,H);
+ hits=hits.filter(h=>now-h.t0<Math.max(1500,h.R/0.85+400));
  if(active&&now-last>4000)active=false;
  if(lx<-999){lx=mx;ly=my}else{lx+=(mx-lx)*.12;ly+=(my-ly)*.12}
  // backlight that follows the cursor
@@ -177,17 +185,23 @@ function draw(now){
   if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20}
   p.dx=p.x;p.dy=p.y;
   if(active){const ddx=lx-p.x,ddy=ly-p.y,d=Math.hypot(ddx,ddy);if(d<PULL){const f=(1-d/PULL)*.35;p.dx=p.x+ddx*f;p.dy=p.y+ddy*f}}
+  for(const h of hits){const t=now-h.t0;if(t>1500)continue;const ddx=h.x-p.dx,ddy=h.y-p.dy,d=Math.hypot(ddx,ddy);if(d<KNOT){const f=(1-d/KNOT)*.82*knotAmt(t);p.dx+=ddx*f;p.dy+=ddy*f}}
  }
+ // the light ring travelling out from each click
+ const rings=hits.map(h=>{const r=(now-h.t0)*0.85;return{h,r,k:r/h.R,fade:Math.max(0,1-r/h.R)}}).filter(o=>o.fade>0);
  cx.lineWidth=1;
  for(let i=0;i<pts.length;i++){const a=pts[i];
   for(let j=i+1;j<pts.length;j++){const b=pts[j];const d=Math.hypot(a.dx-b.dx,a.dy-b.dy);if(d>LINK)continue;
    let al=(1-d/LINK)*.22;
    if(active){const m=Math.hypot((a.dx+b.dx)/2-lx,(a.dy+b.dy)/2-ly);if(m<PULL)al+= (1-m/PULL)*.45}
-   const c=a.c;cx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${al})`;cx.beginPath();cx.moveTo(a.dx,a.dy);cx.lineTo(b.dx,b.dy);cx.stroke()}
+   let c=a.c,lw=1;
+   for(const o of rings){const m=Math.hypot((a.dx+b.dx)/2-o.h.x,(a.dy+b.dy)/2-o.h.y),band=Math.abs(m-o.r);if(band<70){const g=(1-band/70)*o.fade;if(g>.05){al+=g*.9;lw=1+g*1.4;c=mix(o.k)}}}
+   cx.lineWidth=lw;cx.strokeStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${Math.min(1,al)})`;cx.beginPath();cx.moveTo(a.dx,a.dy);cx.lineTo(b.dx,b.dy);cx.stroke()}
  }
  for(const p of pts){let r=1.6,al=.55;if(active){const m=Math.hypot(p.dx-lx,p.dy-ly);if(m<PULL){r+=(1-m/PULL)*2.2;al=.55+(1-m/PULL)*.45}}
-  cx.fillStyle=`rgba(${p.c[0]},${p.c[1]},${p.c[2]},${al})`;cx.beginPath();cx.arc(p.dx,p.dy,r,0,6.283);cx.fill()}
- if(!reduce||active)requestAnimationFrame(draw);
+  let c=p.c;for(const o of rings){const band=Math.abs(Math.hypot(p.dx-o.h.x,p.dy-o.h.y)-o.r);if(band<60){const g=(1-band/60)*o.fade;r+=g*2.6;al=Math.min(1,al+g);if(g>.1)c=mix(o.k)}}
+  cx.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${al})`;cx.beginPath();cx.arc(p.dx,p.dy,r,0,6.283);cx.fill()}
+ if(!reduce||active||hits.length)requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
 if(reduce)addEventListener('pointermove',()=>requestAnimationFrame(draw),{passive:true});
