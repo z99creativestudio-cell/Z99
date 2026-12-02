@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="Z99 Creative Studio | Immersive Experiences">
   <meta name="twitter:description" content="Worldwide 3D architectural projection mapping, luxury weddings, stadium concert stage production, and anamorphic LED displays. Every surface has a story waiting to be told.">
   <meta name="twitter:image" content="https://z99creativestudio.com/assets/z99-og-preview.jpg">
-  <meta name="theme-color" content="#02030b">
+  <meta name="theme-color" content="#05070f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
@@ -32,14 +32,14 @@
 /* Z99 homepage redesign (Dec 2026). VOICE occasion, hushed: the Z99 carousel theme ("wow, without noise") on the site's own content
    IDEA a dark venue before the show; light lands on surfaces, the words sit quietly underneath
    PICTURE the colour-blend Z99 logo on black, then the studio's real shows as cinematic panels
-   COLOUR night #050819, ivory #F3EEE6, mist #A9A3B5, ember #FF7A3D, violet #2E3C9C, signal #28358A
+   COLOUR night #08070F, ivory #F3EEE6, mist #A9A3B5, ember #FF7A3D, violet #8B4DFF, signal #4F5DFF
    TYPE Sora 600 headlines, Sora 300 text, wide-tracked ember labels
    LAYOUT laptop: centred hero, then left-aligned sections on a 1240 grid; phone: one column in the same order */
-:root{color-scheme:dark;--night:#050819;--ivory:#F3EEE6;--mist:#B9C0D6;--ember:#FF7A3D;--violet:#2E3C9C;--signal:#28358A;--line:rgba(243,238,230,.13);--grad:linear-gradient(90deg,#D9642F,#B8467F 45%,#2E3C9C 65%,#28358A)}
+:root{color-scheme:dark;--night:#08070F;--ivory:#F3EEE6;--mist:#BDB7C9;--ember:#FF7A3D;--violet:#8B4DFF;--signal:#4F5DFF;--line:rgba(243,238,230,.13);--grad:linear-gradient(90deg,#FF7A3D,#B44EE6 45%,#8B4DFF 65%,#4F5DFF)}
 *{box-sizing:border-box;min-width:0;margin:0}
 [hidden]{display:none!important}
 html{overflow-x:clip;scroll-behavior:smooth}
-html{background:#02030b}
+html{background:#05070f}
 body{background:transparent;color:var(--ivory);font:300 17px/1.65 Sora,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -56,10 +56,10 @@ h2{font-size:clamp(34px,4.6vw,60px);margin-top:16px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 section{padding-block:clamp(80px,10vw,140px) 0}
 
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;padding-block:14px;background:linear-gradient(rgba(5,8,25,.88),rgba(5,8,25,.6));backdrop-filter:blur(12px)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;padding-block:14px;background:linear-gradient(rgba(8,7,15,.88),rgba(8,7,15,.6));backdrop-filter:blur(12px)}
 nav .w{display:flex;align-items:center;justify-content:space-between;gap:20px}
 nav .brand{display:flex;align-items:center;gap:12px}
-nav .brand img{height:34px;width:auto;filter:brightness(.76)}
+nav .brand img{height:34px;width:auto}
 nav .brand span{font-size:10px;letter-spacing:.3em;color:var(--mist);line-height:1.3}
 nav ul{display:flex;gap:30px;list-style:none;padding:0;font-size:14px;color:var(--mist)}
 nav ul a:hover{color:var(--ivory)}
@@ -67,7 +67,7 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 
 .hero{text-align:center;padding-block:10px 40px}
 .stage{width:min(600px,84%);margin:clamp(48px,7vw,96px) auto clamp(40px,5vw,64px)}
-.stage img{width:100%;height:auto;filter:brightness(.76)}
+.stage img{width:100%;height:auto}
 .hero .lab{margin-top:0}
 .hero h1{font-size:clamp(30px,4.4vw,58px);margin-top:18px}
 .hero h1 b{display:block;font-weight:600}
@@ -85,9 +85,9 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 
 .cine{position:relative;min-height:clamp(520px,78vh,820px);display:flex;align-items:flex-end;overflow:hidden;margin-top:clamp(80px,10vw,140px)}
 .cine>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cine:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--night),rgba(5,8,25,0) 18%,rgba(5,8,25,.2) 42%,rgba(5,8,25,.9) 70%,var(--night))}
+.cine:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--night),rgba(8,7,15,0) 18%,rgba(8,7,15,.2) 42%,rgba(8,7,15,.9) 70%,var(--night))}
 .cine .txt{position:relative;z-index:2;width:100%;padding-block:0 70px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.cine .sub{margin-top:14px;color:#c8cfe0}
+.cine .sub{margin-top:14px;color:#cfc8d8}
 .play{width:86px;height:86px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:24px;padding-left:4px;flex:none;transition:transform .3s}
 .play:hover{transform:scale(1.08)}
 
@@ -97,17 +97,17 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .card{scroll-snap-align:start;position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .card:hover img{transform:scale(1.05)}
-.card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(5,8,25,.94))}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,7,15,.94))}
 .card div{position:relative;z-index:2;padding:26px}
 .card .lab{font-size:11px}
 .card h3{font-size:24px;margin-top:10px}
-.card p{color:#c8cfe0;font-size:15px;margin-top:8px;line-height:1.55}
+.card p{color:#cfc8d8;font-size:15px;margin-top:8px;line-height:1.55}
 
 .paint .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:28px}
-.cbox{position:relative;height:clamp(380px,56vw,680px);border-radius:20px;overflow:hidden;touch-action:none;background:#03050f;border:1px solid var(--line)}
+.cbox{position:relative;height:clamp(380px,56vw,680px);border-radius:20px;overflow:hidden;touch-action:none;background:#05040a;border:1px solid var(--line)}
 .cbox canvas{position:absolute;inset:0;width:100%;height:100%}
-.hint{position:absolute;left:18px;bottom:18px;background:rgba(5,8,25,.75);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;pointer-events:none;transition:opacity .4s}
-.clear{position:absolute;right:16px;bottom:16px;background:rgba(5,8,25,.75);color:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:0 20px;min-height:44px;font:400 14px Sora;cursor:pointer}
+.hint{position:absolute;left:18px;bottom:18px;background:rgba(8,7,15,.75);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;pointer-events:none;transition:opacity .4s}
+.clear{position:absolute;right:16px;bottom:16px;background:rgba(8,7,15,.75);color:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:0 20px;min-height:44px;font:400 14px Sora;cursor:pointer}
 
 .disc{list-style:none;padding:0;margin-top:46px;border-top:1px solid var(--line)}
 .disc li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 300px;gap:clamp(20px,3vw,48px);align-items:center;padding-block:30px;border-bottom:1px solid var(--line)}
@@ -117,13 +117,13 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .disc li:hover img{filter:none}
 
 .story{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:46px}
-.screen{position:sticky;top:110px;align-self:start;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#03050f}
+.screen{position:sticky;top:110px;align-self:start;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#05040a}
 .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s,transform 1.2s}
 .screen img.on{opacity:1;transform:none}
-.screen .cap{position:absolute;left:18px;bottom:16px;z-index:2;font-size:13px;background:rgba(5,8,25,.7);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.screen .cap{position:absolute;left:18px;bottom:16px;z-index:2;font-size:13px;background:rgba(8,7,15,.7);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
 .steps{list-style:none;padding:0 0 0 30px;position:relative}
 .steps:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.steps .bar{position:absolute;left:5px;top:8px;width:2px;height:0;background:var(--grad);background:linear-gradient(#FF7A3D,#2E3C9C,#28358A);transition:height .5s}
+.steps .bar{position:absolute;left:5px;top:8px;width:2px;height:0;background:var(--grad);background:linear-gradient(#FF7A3D,#8B4DFF,#4F5DFF);transition:height .5s}
 .step{position:relative;min-height:46vh;padding-block:6px 40px;cursor:pointer;opacity:.45;transition:opacity .4s}
 .step.on{opacity:1}
 .step:before{content:"";position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--night);border:2px solid var(--mist);transition:background .4s,border-color .4s}
@@ -133,11 +133,11 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .step p{color:var(--mist);font-size:16px;margin-top:10px;max-width:28em}
 .step img{display:none}
 .card{transform-style:preserve-3d;transition:transform .35s}
-.card .glare{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,122,61,.28),rgba(46,60,156,.16) 40%,transparent 70%);mix-blend-mode:screen}
+.card .glare{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,122,61,.28),rgba(139,77,255,.16) 40%,transparent 70%);mix-blend-mode:screen}
 .card:hover .glare{opacity:1}
 .tip{margin-top:26px;font-size:13px;color:var(--mist);opacity:.8}
 @media(hover:none){.tip{display:none}}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 45% 20% at 50% 104%,rgba(55,85,220,.22) 0%,rgba(40,65,200,.1) 45%,rgba(40,60,200,0) 100%),radial-gradient(ellipse 72% 62% at 50% 68%,#0d1650 0%,#0a1242 32%,#070d31 60%,#04071c 82%,#02030b 100%)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 40% 18% at 50% 104%,rgba(255,140,80,.55) 0%,rgba(200,90,100,.3) 40%,rgba(120,50,120,0) 100%),radial-gradient(ellipse 70% 60% at 50% 70%,#43186a 0%,#2f1258 35%,#18123f 65%,#0c0f27 85%,#05070f 100%)}
 #spl{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:-1;display:block}
 a,button,.step{cursor:pointer}
 
@@ -168,7 +168,7 @@ footer small{color:var(--mist);font-size:13px}
 
 .hall{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,70px);align-items:center;margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}
 .hall.rev .hv{order:2}
-.hv{position:relative;justify-self:center;width:min(100%,420px);aspect-ratio:9/16;max-height:80vh;border-radius:20px;overflow:hidden;background:#03050f;border:1px solid var(--line);box-shadow:0 40px 80px rgba(2,4,14,.6)}
+.hv{position:relative;justify-self:center;width:min(100%,420px);aspect-ratio:9/16;max-height:80vh;border-radius:20px;overflow:hidden;background:#05040a;border:1px solid var(--line);box-shadow:0 40px 80px rgba(4,3,10,.6)}
 .hv video{width:100%;height:100%;object-fit:cover;display:block}
 .hall h3{font-size:clamp(30px,3.4vw,46px);margin-top:12px}
 .hall .desc{color:var(--mist);margin-top:14px;max-width:34em}
@@ -180,13 +180,13 @@ footer small{color:var(--mist);font-size:13px}
 .clips.wide .tile{aspect-ratio:2/1}
 .clips.angles{grid-template-columns:repeat(2,minmax(0,1fr))}
 .clips.angles .tile{aspect-ratio:4/3}
-.tile{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#03050f;cursor:pointer;color:var(--ivory);font:400 12px Sora;transition:border-color .25s,transform .25s}
+.tile{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#05040a;cursor:pointer;color:var(--ivory);font:400 12px Sora;transition:border-color .25s,transform .25s}
 .tile:hover{border-color:rgba(255,122,61,.7);transform:translateY(-2px)}
 .tile video{width:100%;height:100%;object-fit:cover;display:block}
-.tile span{position:absolute;left:8px;bottom:8px;background:rgba(5,8,25,.72);border-radius:999px;padding:4px 10px}
-.lb{position:fixed;inset:0;z-index:60;background:rgba(2,4,14,.92);display:grid;place-items:center;padding:max(5vw,16px)}
+.tile span{position:absolute;left:8px;bottom:8px;background:rgba(8,7,15,.72);border-radius:999px;padding:4px 10px}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(4,3,10,.92);display:grid;place-items:center;padding:max(5vw,16px)}
 .lb video{max-width:100%;max-height:84vh;border-radius:16px;background:#000}
-.lbx{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:rgba(5,8,25,.8);color:var(--ivory);font:400 14px Sora;cursor:pointer}
+.lbx{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:rgba(8,7,15,.8);color:var(--ivory);font:400 14px Sora;cursor:pointer}
 .disc h3 a:hover{opacity:.85}
 .top .btn{margin-left:auto}
 @media(max-width:860px){.hall{grid-template-columns:1fr}.hall.rev .hv{order:0}.hv{width:min(100%,360px)}.clips.tall{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -195,10 +195,10 @@ footer small{color:var(--mist);font-size:13px}
 </head>
 <body>
 <canvas id="spl" aria-hidden="true"></canvas>
-<nav class="g"><div class="w"><a class="brand" href="#top"><img src="assets/brand/z99-logo-blend-small.webp?v=2" alt="Z99" width="82" height="34"><span>CREATIVE<br>STUDIO</span></a><ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#halls">Wedding halls</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#contact">Contact</a></li></ul><a class="btn b1" href="#contact">Let's talk</a></div></nav>
+<nav class="g"><div class="w"><a class="brand" href="#top"><img src="assets/brand/z99-logo-blend-small.webp" alt="Z99" width="82" height="34"><span>CREATIVE<br>STUDIO</span></a><ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#halls">Wedding halls</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#contact">Contact</a></li></ul><a class="btn b1" href="#contact">Let's talk</a></div></nav>
 
 <header class="hero g" id="top">
- <div class="stage" id="stage"><img src="assets/brand/z99-logo-blend.webp?v=2" alt="Z99 logo" width="1400" height="579"></div>
+ <div class="stage" id="stage"><img src="assets/brand/z99-logo-blend.webp" alt="Z99 logo" width="1400" height="579"></div>
  <p class="lab">Z99 Creative Studio</p>
  <h1>Every surface has a story <b class="gt">waiting to be told.</b></h1>
  <p class="sub">3D projection mapping, concerts, weddings, brand reveals and immersive environments.</p>
@@ -296,6 +296,6 @@ footer small{color:var(--mist);font-size:13px}
  <div class="row"><a class="btn b1" href="https://wa.me/201206049448">Message us on WhatsApp</a></div></div></section>
 <footer class="g"><div class="w"><span class="sign">MAKE IMAGINATION <b>HAPPEN</b></span><small>© 2026 Z99 Creative Studio · Cairo</small></div></footer>
 
-<script src="home.js?v=5"></script>
+<script src="home.js?v=2"></script>
 </body>
 </html>
