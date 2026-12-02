@@ -61,7 +61,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
 const spl=document.getElementById('spl');let sx=spl.getContext('2d');
 /* each click throws one glossy paint splatter: a wobbly pool, tapered spikes, flying droplets and drips, blended from one brand colour into another */
 let splats=[],splRun=false,pi=0;
-const PAINT=[[70,170,230],[52,116,207],[90,200,240],[46,60,156],[40,53,138]];
+const PAINT=[[255,122,61],[255,79,139],[224,85,158],[46,60,156],[40,53,138]];
 const rgb=(c,a=1)=>`rgba(${c.map(Math.round).join(',')},${a})`;
 const mixc=(c,w,k)=>c.map(v=>v+(w-v)*k);
 function splash(x,y){
@@ -119,7 +119,7 @@ addEventListener('click',e=>{if(e.target.closest('a,button,.card,.step,.cbox,.di
 const box=document.getElementById('cb'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const img=new Image();img.src='assets/moodboards/abdeen/3.webp';
 const grey=document.createElement('canvas'),col=document.createElement('canvas'),mask=document.createElement('canvas'),tmp=document.createElement('canvas');
-const COLS=['70,170,230','46,60,156','40,53,138','90,200,240'];
+const COLS=['255,122,61','46,60,156','40,53,138','224,85,158'];
 let W=0,H=0,last=performance.now()-5000,auto=0,ready=false,ci=0,px=null,py=null;
 function cover(c){const g=c.getContext('2d');const s=Math.max(W/img.width,H/img.height),w=img.width*s,h=img.height*s;g.drawImage(img,(W-w)/2,(H-h)*.62,w,h);return g}
 function build(){
