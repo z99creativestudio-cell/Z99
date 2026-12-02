@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="Z99 Creative Studio | Immersive Experiences">
   <meta name="twitter:description" content="Worldwide 3D architectural projection mapping, luxury weddings, stadium concert stage production, and anamorphic LED displays. Every surface has a story waiting to be told.">
   <meta name="twitter:image" content="https://z99creativestudio.com/assets/z99-og-preview.jpg">
-  <meta name="theme-color" content="#08070F">
+  <meta name="theme-color" content="#000000">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
   <style>
 /* Z99 homepage redesign (Dec 2026). VOICE occasion, hushed: the Z99 carousel theme ("wow, without noise") on the site's own content
    IDEA a dark venue before the show; light lands on surfaces, the words sit quietly underneath
-   PICTURE the floating dripping logo in stage light, then the studio's real shows as cinematic panels
+   PICTURE the colour-blend Z99 logo on black, then the studio's real shows as cinematic panels
    COLOUR night #08070F, ivory #F3EEE6, mist #A9A3B5, ember #FF7A3D, violet #8B4DFF, signal #4F5DFF
    TYPE Sora 600 headlines, Sora 300 text, wide-tracked ember labels
    LAYOUT laptop: centred hero, then left-aligned sections on a 1240 grid; phone: one column in the same order */
@@ -39,10 +39,9 @@
 *{box-sizing:border-box;min-width:0;margin:0}
 [hidden]{display:none!important}
 html{overflow-x:clip;scroll-behavior:smooth}
-body{background:#0C0A16;color:var(--ivory);font:300 17px/1.65 Sora,system-ui,sans-serif;overflow-x:clip}
+body{background:#000;color:var(--ivory);font:300 17px/1.65 Sora,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-#fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;display:block}
 .g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .w{max-width:1240px;margin-inline:auto}
 .lab{font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--ember)}
@@ -66,12 +65,9 @@ nav ul a:hover{color:var(--ivory)}
 nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 
 .hero{text-align:center;padding-block:10px 40px}
-.stage{width:min(560px,88%);margin:0 auto;aspect-ratio:4/3;position:relative}
-.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.stage img{padding:9%;transition:opacity .6s}
-.stage canvas{opacity:0;transition:opacity .6s;-webkit-mask:radial-gradient(closest-side,#000 78%,transparent);mask:radial-gradient(closest-side,#000 78%,transparent)}
-.stage.on canvas{opacity:1}.stage.on img{opacity:0}
-.hero .lab{margin-top:-30px}
+.stage{width:min(600px,84%);margin:clamp(48px,7vw,96px) auto clamp(40px,5vw,64px)}
+.stage img{width:100%;height:auto}
+.hero .lab{margin-top:0}
 .hero h1{font-size:clamp(30px,4.4vw,58px);margin-top:18px}
 .hero h1 b{display:block;font-weight:600}
 .hero .sub{margin:18px auto 0}
@@ -196,12 +192,11 @@ footer small{color:var(--mist);font-size:13px}
 </style>
 </head>
 <body>
-<canvas id="fx" aria-hidden="true"></canvas><canvas id="spl" aria-hidden="true"></canvas>
-<nav class="g"><div class="w"><a class="brand" href="#top"><img src="assets/brand/z99-logo-drip-small.webp" alt="Z99"><span>CREATIVE<br>STUDIO</span></a><ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#halls">Wedding halls</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#contact">Contact</a></li></ul><a class="btn b1" href="#contact">Let's talk</a></div></nav>
+<canvas id="spl" aria-hidden="true"></canvas>
+<nav class="g"><div class="w"><a class="brand" href="#top"><img src="assets/brand/z99-logo-blend-small.webp" alt="Z99" width="82" height="34"><span>CREATIVE<br>STUDIO</span></a><ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#halls">Wedding halls</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#contact">Contact</a></li></ul><a class="btn b1" href="#contact">Let's talk</a></div></nav>
 
 <header class="hero g" id="top">
- <div class="stage" id="stage"><img src="assets/brand/z99-logo-drip.webp" alt="Z99 logo"><canvas id="lk" aria-hidden="true"></canvas></div>
- <video id="lv" src="assets/brand/z99-logo-loop.mp4" muted loop playsinline hidden></video>
+ <div class="stage" id="stage"><img src="assets/brand/z99-logo-blend.webp" alt="Z99 logo" width="1400" height="579"></div>
  <p class="lab">Z99 Creative Studio</p>
  <h1>Every surface has a story <b class="gt">waiting to be told.</b></h1>
  <p class="sub">3D projection mapping, concerts, weddings, brand reveals and immersive environments.</p>
@@ -299,6 +294,6 @@ footer small{color:var(--mist);font-size:13px}
  <div class="row"><a class="btn b1" href="https://wa.me/201206049448">Message us on WhatsApp</a></div></div></section>
 <footer class="g"><div class="w"><span class="sign">MAKE IMAGINATION <b>HAPPEN</b></span><small>© 2026 Z99 Creative Studio · Cairo</small></div></footer>
 
-<script src="home.js?v=1"></script>
+<script src="home.js?v=2"></script>
 </body>
 </html>

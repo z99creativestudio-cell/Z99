@@ -1,4 +1,4 @@
-/* Z99 homepage interactions: logo loop, hall videos, palace light-up, paint splashes, stage-light background */
+/* Z99 homepage interactions: hall videos, palace light-up, paint splashes */
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -56,17 +56,6 @@ const closeLb=()=>{lb.hidden=true;lbv.pause();lbv.removeAttribute('src');lbv.loa
 document.getElementById('lbx').addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
-
-/* logo video with its navy background keyed out */
-const v=document.getElementById('lv'),lk=document.getElementById('lk'),lx=lk.getContext('2d',{willReadFrequently:true}),stage=document.getElementById('stage');
-function keyFrame(){
- if(v.readyState>=2){const w=760,h=Math.round(w*v.videoHeight/v.videoWidth);if(lk.width!==w){lk.width=w;lk.height=h}
-  lx.drawImage(v,0,0,w,h);const f=lx.getImageData(0,0,w,h),d=f.data;
-  for(let i=0;i<d.length;i+=4){const m=Math.max(d[i],d[i+1],d[i+2]);
-   if(m>=78)d[i+3]=255*Math.min(1,(m-78)/45);else if(m<34){d[i]=d[i+1]=d[i+2]=0;d[i+3]=Math.min(110,(34-m)*5)}else d[i+3]=0}
-  lx.putImageData(f,0,0);stage.classList.add('on')}
- v.requestVideoFrameCallback?v.requestVideoFrameCallback(keyFrame):requestAnimationFrame(keyFrame)}
-if(!reduce){v.addEventListener('playing',keyFrame,{once:true});v.play().catch(()=>{})}
 
 /* background paint: click or tap any empty spot and paint splashes behind the content */
 const spl=document.getElementById('spl');let sx=spl.getContext('2d');
@@ -162,38 +151,4 @@ img.onload=()=>{build();if(reduce)for(let i=0;i<40;i++)dab(W*(.1+.8*i/40),H*(.45
 const ro=new ResizeObserver(()=>{px=py=null;build()});ro.observe(box);
 requestAnimationFrame(frame);
 
-/* stage lights background */
-const fx=document.getElementById('fx'),gl=fx.getContext('webgl',{antialias:false,alpha:false});
-if(gl){
- const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
- const fs=`precision mediump float;uniform vec2 R,M;uniform float T,S,MI;
- vec3 blob(vec2 p,vec2 c,float r,vec3 col){float d=length(p-c);return col*exp(-d*d/(r*r));}
- float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
- void main(){vec2 uv=gl_FragCoord.xy/R;float a=R.x/R.y;vec2 p=vec2(uv.x*a,uv.y);float t=T*.16,s=S*.0007;
-  vec3 E=vec3(1.,.48,.24),V=vec3(.55,.3,1.),B=vec3(.31,.36,1.);
-  vec3 c=vec3(.05,.043,.09);
-  c+=blob(p,vec2(a*(.1+.08*sin(t+s)),.85-.1*sin(s*1.3)+.05*cos(t*.8)),.36,E)*.42;
-  c+=blob(p,vec2(a*(.9+.06*cos(t*.9-s)),.8+.08*sin(t*.7+s)),.38,B)*.40;
-  c+=blob(p,vec2(a*(.25+.14*sin(t*.6+2.+s*1.4)),.1+.08*cos(t+s)),.42,V)*.45;
-  c+=blob(p,vec2(a*(.78+.12*sin(t*.5+4.-s)),.15+.06*sin(t*.9)),.38,E)*.26;
-  c+=blob(p,vec2(a*(.55+.2*sin(s*.9+t*.3)),.5+.3*cos(s*.7)),.34,V)*.16;
-  vec3 mc=mix(mix(E,V,.5+.5*sin(T*.4)),B,.5+.5*sin(T*.27+1.));
-  vec2 mp=vec2(M.x*a,M.y);float md=length(p-mp);
-  c+=mc*exp(-md*md/.055)*.55*MI+vec3(1.)*exp(-md*md/.004)*.06*MI;
-  c+=(h(gl_FragCoord.xy+T)-.5)*.012;
-  gl_FragColor=vec4(c,1.);}`;
- const sh=(k,src)=>{const o=gl.createShader(k);gl.shaderSource(o,src);gl.compileShader(o);return o};
- const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
- gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
- const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
- const uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uS=gl.getUniformLocation(pr,'S'),uM=gl.getUniformLocation(pr,'M'),uMI=gl.getUniformLocation(pr,'MI');
- let sc=0,mx=.5,my=.5,gx=.5,gy=.5,mi=0,gmi=0;
- addEventListener('pointermove',e=>{gx=e.clientX/innerWidth;gy=1-e.clientY/innerHeight;gmi=reduce?0:1});
- document.addEventListener('pointerleave',()=>{gmi=0});
- const size=()=>{fx.width=Math.round(innerWidth*.5);fx.height=Math.round(innerHeight*.5);gl.viewport(0,0,fx.width,fx.height)};
- size();addEventListener('resize',size);
- const loop=t=>{sc+=(scrollY-sc)*.07;mx+=(gx-mx)*.06;my+=(gy-my)*.06;mi+=(gmi-mi)*.04;
-  gl.uniform2f(uR,fx.width,fx.height);gl.uniform1f(uT,reduce?0:t/1000);gl.uniform1f(uS,sc);gl.uniform2f(uM,mx,my);gl.uniform1f(uMI,mi);gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(loop)};
- requestAnimationFrame(loop);
-}
 }
