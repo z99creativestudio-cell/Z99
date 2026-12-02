@@ -32,10 +32,10 @@
 /* Z99 homepage redesign (Dec 2026). VOICE occasion, hushed: the Z99 carousel theme ("wow, without noise") on the site's own content
    IDEA a dark venue before the show; light lands on surfaces, the words sit quietly underneath
    PICTURE the colour-blend Z99 logo on black, then the studio's real shows as cinematic panels
-   COLOUR night #050819, ivory #F3EEE6, mist #A9A3B5, ember #FF7A3D, violet #3D6BFF, signal #4F5DFF
+   COLOUR night #050819, ivory #F3EEE6, mist #A9A3B5, ember #FF7A3D, violet #3B4CC1, signal #3446B8
    TYPE Sora 600 headlines, Sora 300 text, wide-tracked ember labels
    LAYOUT laptop: centred hero, then left-aligned sections on a 1240 grid; phone: one column in the same order */
-:root{color-scheme:dark;--night:#050819;--ivory:#F3EEE6;--mist:#B9C0D6;--ember:#FF7A3D;--violet:#3D6BFF;--signal:#4F5DFF;--line:rgba(243,238,230,.13);--grad:linear-gradient(90deg,#FF7A3D,#E0559E 45%,#3D6BFF 65%,#4F5DFF)}
+:root{color-scheme:dark;--night:#050819;--ivory:#F3EEE6;--mist:#B9C0D6;--ember:#FF7A3D;--violet:#3B4CC1;--signal:#3446B8;--line:rgba(243,238,230,.13);--grad:linear-gradient(90deg,#FF7A3D,#E0559E 45%,#3B4CC1 65%,#3446B8)}
 *{box-sizing:border-box;min-width:0;margin:0}
 [hidden]{display:none!important}
 html{overflow-x:clip;scroll-behavior:smooth}
@@ -123,7 +123,7 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .screen .cap{position:absolute;left:18px;bottom:16px;z-index:2;font-size:13px;background:rgba(5,8,25,.7);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
 .steps{list-style:none;padding:0 0 0 30px;position:relative}
 .steps:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.steps .bar{position:absolute;left:5px;top:8px;width:2px;height:0;background:var(--grad);background:linear-gradient(#FF7A3D,#3D6BFF,#4F5DFF);transition:height .5s}
+.steps .bar{position:absolute;left:5px;top:8px;width:2px;height:0;background:var(--grad);background:linear-gradient(#FF7A3D,#3B4CC1,#3446B8);transition:height .5s}
 .step{position:relative;min-height:46vh;padding-block:6px 40px;cursor:pointer;opacity:.45;transition:opacity .4s}
 .step.on{opacity:1}
 .step:before{content:"";position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--night);border:2px solid var(--mist);transition:background .4s,border-color .4s}
@@ -133,7 +133,7 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .step p{color:var(--mist);font-size:16px;margin-top:10px;max-width:28em}
 .step img{display:none}
 .card{transform-style:preserve-3d;transition:transform .35s}
-.card .glare{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,122,61,.28),rgba(61,107,255,.16) 40%,transparent 70%);mix-blend-mode:screen}
+.card .glare{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,122,61,.28),rgba(59,76,193,.16) 40%,transparent 70%);mix-blend-mode:screen}
 .card:hover .glare{opacity:1}
 .tip{margin-top:26px;font-size:13px;color:var(--mist);opacity:.8}
 @media(hover:none){.tip{display:none}}
@@ -296,6 +296,6 @@ footer small{color:var(--mist);font-size:13px}
  <div class="row"><a class="btn b1" href="https://wa.me/201206049448">Message us on WhatsApp</a></div></div></section>
 <footer class="g"><div class="w"><span class="sign">MAKE IMAGINATION <b>HAPPEN</b></span><small>© 2026 Z99 Creative Studio · Cairo</small></div></footer>
 
-<script src="home.js?v=3"></script>
+<script src="home.js?v=4"></script>
 </body>
 </html>
