@@ -6,34 +6,34 @@
      - Soft White:      #F5F5F2 (Typography)
      - Graphite:        #2B2B2B (UI, dividers)
      - Smoke Gray:      #8E8E8E (Secondary text)
-     - Neon Lime:       #D7FF3F (Highlights, motion, CTAs)
-     - Electric Lime:   #C8FF00 (Optional brighter accent)
+     - Neon Lime:       #8FA8FF (Highlights, motion, CTAs)
+     - Electric Lime:   #5F73F4 (Optional brighter accent)
    ========================================================================== */
 /* Fonts are loaded asynchronously in parallel via HTML <link rel="preconnect"> to eliminate CSS render-blocking delays */
 
 :root {
   /* Brand Palette */
-  --void-black: #050505;
-  --surface-dark: #0a0a0a;
-  --surface-card: #111111;
-  --surface-card-hover: #161616;
-  --soft-white: #F5F5F2;
-  --graphite: #2B2B2B;
-  --graphite-light: #3a3a3a;
-  --smoke-gray: #8E8E8E;
-  --smoke-dark: #606060;
+  --void-black: #03030D;
+  --surface-dark: #070A2A;
+  --surface-card: #0B1035;
+  --surface-card-hover: #111850;
+  --soft-white: #F3F4FA;
+  --graphite: #1E2550;
+  --graphite-light: #2A3266;
+  --smoke-gray: #A3A9C9;
+  --smoke-dark: #6B7299;
   
   /* Signature Accents */
-  --neon-lime: #D7FF3F;
-  --electric-lime: #C8FF00;
-  --lime-glow: rgba(215, 255, 63, 0.28);
-  --lime-glow-strong: rgba(200, 255, 0, 0.45);
-  --lime-faint: rgba(215, 255, 63, 0.08);
+  --neon-lime: #8FA8FF;
+  --electric-lime: #5F73F4;
+  --lime-glow: rgba(143, 168, 255, 0.28);
+  --lime-glow-strong: rgba(95, 115, 244, 0.45);
+  --lime-faint: rgba(143, 168, 255, 0.08);
 
   /* Typography */
-  --font-display: 'Archivo Black', sans-serif;
-  --font-body: 'Montserrat', sans-serif;
-  --font-tech: 'Space Grotesk', monospace;
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Sora', sans-serif;
+  --font-tech: 'Sora', sans-serif;
 
   /* Spacing & Layout */
   --container-max: 1360px;
@@ -280,7 +280,7 @@ button, input, textarea {
 }
 
 .header.scrolled {
-  background: rgba(5, 5, 5, 0.88);
+  background: rgba(3, 3, 13, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: none;
@@ -436,7 +436,7 @@ button, input, textarea {
 }
 
 .dropdown-link:hover {
-  background: rgba(215, 255, 63, 0.1);
+  background: rgba(143, 168, 255, 0.1);
   color: var(--neon-lime);
   transform: translateX(4px);
 }
@@ -490,7 +490,7 @@ button, input, textarea {
   background: rgba(255, 255, 255, 0.12);
   border-color: var(--neon-lime);
   color: var(--neon-lime);
-  box-shadow: 0 0 20px rgba(215, 255, 63, 0.2);
+  box-shadow: 0 0 20px rgba(143, 168, 255, 0.2);
   transform: translateY(-2px);
 }
 
@@ -503,7 +503,7 @@ button, input, textarea {
 .btn-outline:hover {
   border-color: var(--neon-lime);
   color: var(--neon-lime);
-  background: rgba(215, 255, 63, 0.06);
+  background: rgba(143, 168, 255, 0.06);
   transform: translateY(-2px);
 }
 
@@ -556,7 +556,7 @@ button, input, textarea {
   max-width: 380px;
   height: 100vh;
   height: 100dvh;
-  background: rgba(8, 8, 8, 0.98);
+  background: rgba(4, 6, 27, 0.98);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border-left: 1px solid var(--graphite);
@@ -696,7 +696,7 @@ button, input, textarea {
   inset: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at center, rgba(5, 5, 5, 0.4) 0%, rgba(5, 5, 5, 0.95) 85%),
+  background: radial-gradient(circle at center, rgba(3, 3, 13, 0.4) 0%, rgba(3, 3, 13, 0.95) 85%),
               linear-gradient(to bottom, transparent 60%, var(--void-black) 100%);
   z-index: 2;
   pointer-events: none;
@@ -901,7 +901,7 @@ button, input, textarea {
 }
 
 .stat-card:hover {
-  border-color: rgba(215, 255, 63, 0.4);
+  border-color: rgba(143, 168, 255, 0.4);
   transform: translateY(-3px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
@@ -957,7 +957,7 @@ button, input, textarea {
   bottom: 24px;
   left: 24px;
   right: 24px;
-  background: rgba(5, 5, 5, 0.85);
+  background: rgba(3, 3, 13, 0.85);
   backdrop-filter: blur(12px);
   border: 1px solid var(--graphite);
   border-radius: var(--radius-md);
@@ -1017,7 +1017,7 @@ button, input, textarea {
 .showreel-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(5, 5, 5, 0.9) 0%, rgba(5, 5, 5, 0.2) 60%, rgba(5, 5, 5, 0.7) 100%);
+  background: linear-gradient(to top, rgba(3, 3, 13, 0.9) 0%, rgba(3, 3, 13, 0.2) 60%, rgba(3, 3, 13, 0.7) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1030,7 +1030,7 @@ button, input, textarea {
   width: 90px;
   height: 90px;
   border-radius: 50%;
-  background: rgba(215, 255, 63, 0.15);
+  background: rgba(143, 168, 255, 0.15);
   border: 2px solid var(--neon-lime);
   display: flex;
   align-items: center;
@@ -1125,7 +1125,7 @@ button, input, textarea {
   left: 0;
   width: 100%;
   padding: 40px;
-  background: linear-gradient(to top, rgba(5, 5, 5, 0.96) 0%, rgba(5, 5, 5, 0.5) 65%, transparent 100%);
+  background: linear-gradient(to top, rgba(3, 3, 13, 0.96) 0%, rgba(3, 3, 13, 0.5) 65%, transparent 100%);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -1172,7 +1172,7 @@ button, input, textarea {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: rgba(5, 5, 5, 0.75);
+  background: rgba(3, 3, 13, 0.75);
   backdrop-filter: blur(10px);
   border: 1px solid var(--graphite);
   color: var(--soft-white);
@@ -1317,7 +1317,7 @@ button, input, textarea {
 }
 
 .bento-card:hover {
-  border-color: rgba(215, 255, 63, 0.45);
+  border-color: rgba(143, 168, 255, 0.45);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px var(--lime-faint);
   transform: translateY(-4px);
 }
@@ -1344,7 +1344,7 @@ button, input, textarea {
   position: absolute;
   top: 18px;
   left: 18px;
-  background: rgba(5, 5, 5, 0.8);
+  background: rgba(3, 3, 13, 0.8);
   backdrop-filter: blur(10px);
   border: 1px solid var(--graphite);
   padding: 6px 14px;
@@ -1432,7 +1432,7 @@ button, input, textarea {
    GLOBAL SECTION ("WE WORK GLOBAL")
    ========================================================================== */
 .global-box {
-  background: radial-gradient(circle at top right, rgba(215, 255, 63, 0.05) 0%, transparent 60%),
+  background: radial-gradient(circle at top right, rgba(143, 168, 255, 0.05) 0%, transparent 60%),
               var(--surface-card);
   border: 1px solid var(--graphite);
   border-radius: var(--radius-lg);
@@ -1481,7 +1481,7 @@ button, input, textarea {
 .country-pill:hover {
   border-color: var(--neon-lime);
   transform: translateY(-2px);
-  background: rgba(215, 255, 63, 0.08);
+  background: rgba(143, 168, 255, 0.08);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
@@ -1600,7 +1600,7 @@ button, input, textarea {
 }
 
 .form-select option {
-  background-color: #0c0c0c !important;
+  background-color: #0B1035 !important;
   color: var(--soft-white) !important;
   padding: 12px;
 }
@@ -1661,10 +1661,10 @@ button, input, textarea {
   top: calc(100% + 6px);
   left: 0;
   right: 0;
-  background: #0d0d0d;
+  background: #0B1035;
   border: 1px solid var(--neon-lime);
   border-radius: var(--radius-sm);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.95), 0 0 25px rgba(215, 255, 63, 0.15);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.95), 0 0 25px rgba(143, 168, 255, 0.15);
   overflow: hidden;
   z-index: 1050;
   opacity: 0;
@@ -1844,7 +1844,7 @@ button, input, textarea {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(5, 5, 5, 0.8);
+  background: rgba(3, 3, 13, 0.8);
   border: 1px solid var(--graphite);
   color: var(--soft-white);
   display: flex;
@@ -2195,7 +2195,7 @@ button, input, textarea {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    background: linear-gradient(to top, rgba(5, 5, 5, 0.98) 0%, rgba(5, 5, 5, 0.65) 60%, transparent 100%);
+    background: linear-gradient(to top, rgba(3, 3, 13, 0.98) 0%, rgba(3, 3, 13, 0.65) 60%, transparent 100%);
   }
 
   .slide-category {
@@ -2218,7 +2218,7 @@ button, input, textarea {
     width: 40px;
     height: 40px;
     top: 36%;
-    background: rgba(5, 5, 5, 0.85);
+    background: rgba(3, 3, 13, 0.85);
   }
 
   .carousel-nav-btn svg {
@@ -2530,8 +2530,8 @@ button, input, textarea {
 
 .pipeline-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(215, 255, 63, 0.4);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(215, 255, 63, 0.08);
+  border-color: rgba(143, 168, 255, 0.4);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(143, 168, 255, 0.08);
 }
 
 .pipeline-card:hover::before {
@@ -2607,7 +2607,7 @@ button, input, textarea {
   font-size: 0.8rem;
   color: var(--soft-white);
   padding: 10px 12px;
-  background: rgba(215, 255, 63, 0.04);
+  background: rgba(143, 168, 255, 0.04);
   border-left: 2px solid var(--neon-lime);
   border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
   line-height: 1.45;
@@ -2703,7 +2703,7 @@ button, input, textarea {
    ========================================================================== */
 .page-hero-banner {
   padding: 140px 0 60px;
-  background: radial-gradient(circle at 50% 0%, rgba(215, 255, 63, 0.04) 0%, transparent 70%);
+  background: radial-gradient(circle at 50% 0%, rgba(143, 168, 255, 0.04) 0%, transparent 70%);
   border-bottom: 1px solid var(--graphite);
 }
 
@@ -2754,8 +2754,8 @@ button, input, textarea {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--neon-lime);
-  background: rgba(215, 255, 63, 0.08);
-  border: 1px solid rgba(215, 255, 63, 0.3);
+  background: rgba(143, 168, 255, 0.08);
+  border: 1px solid rgba(143, 168, 255, 0.3);
   padding: 6px 14px;
   border-radius: var(--radius-pill);
 }
@@ -2793,7 +2793,7 @@ button, input, textarea {
   overflow: hidden;
   background: #000;
   border: 1px solid var(--graphite);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(215, 255, 63, 0.05);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(143, 168, 255, 0.05);
   margin-bottom: 60px;
 }
 
@@ -2923,7 +2923,7 @@ button, input, textarea {
 }
 
 .moodboard-item:hover {
-  border-color: rgba(215, 255, 63, 0.5);
+  border-color: rgba(143, 168, 255, 0.5);
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 25px var(--lime-faint);
   transform: translateY(-4px);
 }
@@ -2974,7 +2974,7 @@ button, input, textarea {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(5, 5, 5, 0.94);
+  background: rgba(3, 3, 13, 0.94);
   backdrop-filter: blur(16px);
   z-index: 5000;
   display: flex;
@@ -3050,7 +3050,7 @@ button, input, textarea {
   width: 54px;
   height: 54px;
   background: rgba(15, 15, 15, 0.88);
-  border: 1px solid rgba(215, 255, 63, 0.45);
+  border: 1px solid rgba(143, 168, 255, 0.45);
   color: var(--neon-lime);
   border-radius: 50%;
   cursor: pointer;
@@ -3073,7 +3073,7 @@ button, input, textarea {
   color: var(--void-black);
   border-color: var(--neon-lime);
   transform: translateY(-50%) scale(1.12);
-  box-shadow: 0 0 30px rgba(215, 255, 63, 0.6);
+  box-shadow: 0 0 30px rgba(143, 168, 255, 0.6);
 }
 
 .lightbox-nav-btn:hover svg {
@@ -3163,7 +3163,7 @@ button, input, textarea {
 .case-cat-pill:hover {
   color: var(--neon-lime);
   border-color: var(--neon-lime);
-  background: rgba(215, 255, 63, 0.12);
+  background: rgba(143, 168, 255, 0.12);
   box-shadow: 0 0 16px var(--lime-glow);
   transform: translateY(-1px);
 }
@@ -3196,7 +3196,7 @@ button, input, textarea {
 }
 
 .case-stream-card:hover {
-  border-color: rgba(215, 255, 63, 0.4);
+  border-color: rgba(143, 168, 255, 0.4);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px var(--lime-faint);
 }
 
@@ -3265,10 +3265,10 @@ button, input, textarea {
 }
 
 .case-stream-actions .btn-secondary:hover {
-  background: rgba(215, 255, 63, 0.12);
+  background: rgba(143, 168, 255, 0.12);
   border-color: var(--neon-lime);
   color: var(--neon-lime);
-  box-shadow: 0 0 20px rgba(215, 255, 63, 0.3);
+  box-shadow: 0 0 20px rgba(143, 168, 255, 0.3);
   transform: translateY(-2px);
 }
 
@@ -3365,7 +3365,7 @@ button, input, textarea {
 }
 
 .video-card:hover .cinema-video-wrapper {
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95), 0 0 40px rgba(215, 255, 63, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95), 0 0 40px rgba(143, 168, 255, 0.12);
   transform: translateY(-3px);
 }
 
@@ -3414,7 +3414,7 @@ button, input, textarea {
 .preloader-logo-img {
   width: 120px;
   height: auto;
-  filter: drop-shadow(0 0 24px rgba(215, 255, 63, 0.15));
+  filter: drop-shadow(0 0 24px rgba(143, 168, 255, 0.15));
 }
 
 .preloader-logo-tagline {
@@ -3440,8 +3440,8 @@ button, input, textarea {
   width: 0%;
   background: var(--neon-lime);
   border-radius: 99px;
-  box-shadow: 0 0 16px rgba(215, 255, 63, 0.65),
-              0 0 40px rgba(215, 255, 63, 0.2);
+  box-shadow: 0 0 16px rgba(143, 168, 255, 0.65),
+              0 0 40px rgba(143, 168, 255, 0.2);
   transition: width 0.04s linear;
 }
 
@@ -3549,7 +3549,7 @@ button, input, textarea {
 
 .legal-nav-item a:hover {
   color: var(--neon-lime);
-  background: rgba(215, 255, 63, 0.06);
+  background: rgba(143, 168, 255, 0.06);
 }
 
 .legal-nav-item.active a {
@@ -3581,7 +3581,7 @@ button, input, textarea {
 }
 
 .legal-card:hover {
-  border-color: rgba(215, 255, 63, 0.3);
+  border-color: rgba(143, 168, 255, 0.3);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
@@ -3617,7 +3617,7 @@ button, input, textarea {
 .legal-callout {
   margin-top: 20px;
   padding: 16px 20px;
-  background: rgba(215, 255, 63, 0.04);
+  background: rgba(143, 168, 255, 0.04);
   border-left: 3px solid var(--neon-lime);
   border-radius: 0 10px 10px 0;
   font-size: 0.86rem;
@@ -3648,3 +3648,19 @@ button, input, textarea {
   }
 }
 
+
+
+/* ==========================================================================
+   NAVY NIGHT THEME (Dec 2026): matches the homepage. White logo, navy light,
+   blue accents, interactive web behind the content (web.js).
+   ========================================================================== */
+html{background:#03030D}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 45% 20% at 50% 104%,rgba(90,120,255,.20) 0%,rgba(60,70,200,.10) 40%,rgba(20,30,120,0) 100%),radial-gradient(ellipse 70% 60% at 50% 70%,#0e1650 0%,#0a1040 35%,#070a2a 62%,#04061b 85%,#03030d 100%)}
+#web{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:-1;display:block}
+.brand-logo-img{filter:brightness(0) invert(1) drop-shadow(0 2px 5px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(90,120,255,.35))}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.02em}
+.btn-primary,.btn-primary:hover{background:linear-gradient(90deg,#8FA8FF,#5F73F4 35%,#4447D6 70%,#6A3FE0);color:#fff;box-shadow:0 0 22px rgba(95,115,244,.35)}
+.btn-primary:hover{filter:brightness(1.08);box-shadow:0 0 30px rgba(95,115,244,.5)}
+.footer{background:rgba(3,3,13,.72)}
+.preloader-logo-img{filter:brightness(0) invert(1) drop-shadow(0 0 10px rgba(90,120,255,.45))}

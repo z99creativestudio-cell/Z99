@@ -45,7 +45,7 @@ function runFullPreloader() {
   el.id = 'z99-preloader';
   el.innerHTML = `
     <div class="preloader-logo">
-      <img src="assets/z99-logo.webp" alt="Z99" class="preloader-logo-img" width="96" height="42">
+      <img src="assets/brand/z99-logo-blend-small.webp?v=20" alt="Z99" class="preloader-logo-img" width="96" height="42">
       <span class="preloader-logo-tagline">Creative Studio</span>
     </div>
     <div class="preloader-bar-track">
@@ -171,7 +171,7 @@ function initHeroCanvas() {
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(215, 255, 63, ${p.baseAlpha})`;
+      ctx.fillStyle = `rgba(143, 168, 255, ${p.baseAlpha})`;
       ctx.fill();
 
       // Connect lines (Projection Mapping Triangular Poly Net)
@@ -186,7 +186,7 @@ function initHeroCanvas() {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(215, 255, 63, ${lineAlpha})`;
+          ctx.strokeStyle = `rgba(143, 168, 255, ${lineAlpha})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
         }
