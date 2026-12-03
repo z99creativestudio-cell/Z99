@@ -3,16 +3,16 @@
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shows=[
- ['assets/moodboards/abdeen/5.webp','Cairo · projection mapping','Abdeen Palace: royal bridal entrance','Projection mapping onto the historic palace façade, in sync with a live 50-piece orchestra.','center 62%','project-abdeen'],
- ['assets/moodboards/byd/6.webp','Brand reveal','BYD: EV launch and anamorphic 3D','3D depth illusions, vehicle CGI and synchronized stage lighting for the flagship reveal.','center','project-byd'],
- ['assets/projects/concert-1/14.webp','Concert','Festival stage visual engines','Audio-reactive visual loops and projection structures for 45,000+ fans.','center','project-concert-1'],
- ['assets/projects/wedding-8/14.webp','Wedding','360° ballroom transformations','Venues turned into living dreams with synchronized floral blooms and architectural mapping.','center','project-wedding-8']];
+ ['assets/projects/abdeen/z-1-sm.webp','Cairo · projection mapping','Abdeen Palace: royal bridal entrance','Projection mapping onto the historic palace façade, in sync with a live 50-piece orchestra.','center 62%','project-abdeen'],
+ ['assets/projects/byd/z-1-sm.webp','Brand reveal','BYD: EV launch and anamorphic 3D','A giant LED wall with an anamorphic retro sunrise behind the car, in a converted industrial hangar.','center','project-byd'],
+ ['assets/projects/concert-1/z-1-sm.webp','Concert','The jazz cat stadium show','One giant screen and illustrated characters timed to the music, for tens of thousands of fans.','center','project-concert-1'],
+ ['assets/projects/wedding-1/z-1-sm.webp','Wedding','Retro disco night','A whole ballroom turned into a 1970s disco, walls and ceiling, from the bridal entrance to the last dance.','center','project-wedding-1']];
 document.getElementById('rail').innerHTML=shows.map(c=>`<a class="card" href="projects/${c[5]}.html"><img src="${c[0]}" alt="" loading="lazy" style="object-position:${c[4]}"><span class="glare"></span><div><p class="lab">${esc(c[1])}</p><h3>${esc(c[2])}</h3><p>${esc(c[3])}</p></div></a>`).join('');
 const disc=[
- ['Weddings','Bridal and groom entrance shows, full-venue visuals on walls and ceilings, projection mapping and LED screens for the whole night.','assets/moodboards/weddings/4.webp','luxury-weddings.html'],
- ['Events','Openings, galas and corporate nights: projection mapping, LED screen content and immersive rooms built around your event.','assets/moodboards/abdeen/3.webp','projects/index.html#events'],
- ['Concerts','Stage visuals, kinetic LED walls and audio-reactive loops for festival grounds and 45,000+ arenas.','assets/moodboards/concerts/4.webp','stadium-concerts.html'],
- ['Brand Activations','Product reveals, anamorphic 3D depth illusions and photorealistic CGI for automotive, tech and corporate launches.','assets/moodboards/byd/6.webp','brand-activations.html']];
+ ['Weddings','Bridal and groom entrance shows, full-venue visuals on walls and ceilings, projection mapping and LED screens for the whole night.','assets/projects/wedding-2/z-1-sm.webp','luxury-weddings.html'],
+ ['Events','Openings, galas and corporate nights: projection mapping, LED screen content and immersive rooms built around your event.','assets/projects/fossil/z-1-sm.webp','projects/index.html#events'],
+ ['Concerts','Stage visuals, kinetic LED walls and audio-reactive loops for festival grounds and 45,000+ arenas.','assets/projects/concert-2/z-1-sm.webp','stadium-concerts.html'],
+ ['Brand Activations','Product reveals, anamorphic 3D depth illusions and photorealistic CGI for automotive, tech and corporate launches.','assets/projects/byd/z-2-sm.webp','brand-activations.html']];
 document.getElementById('disc').innerHTML=disc.map(d=>`<li><h3><a class="gt" href="${d[3]}">${esc(d[0])}</a></h3><p>${esc(d[1])}</p><img src="${d[2]}" alt="" loading="lazy"></li>`).join('');
 const steps=[
  ['Concept & vision','The idea','We start with your building and your story: sketches, references and a creative direction that fits the architecture.'],
