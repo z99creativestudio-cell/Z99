@@ -4,8 +4,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shows=[
  ['assets/projects/abdeen/z-1-sm.webp','Cairo · projection mapping','Abdeen Palace: royal bridal entrance','Projection mapping onto the historic palace façade, in sync with a live 50-piece orchestra.','center 62%','project-abdeen'],
- ['assets/projects/byd/z-1-sm.webp','Brand reveal','BYD: EV launch and anamorphic 3D','A giant LED wall with an anamorphic retro sunrise behind the car, in a converted industrial hangar.','center','project-byd'],
- ['assets/projects/concert-1/z-1-sm.webp','Concert','The jazz cat stadium show','One giant screen and illustrated characters timed to the music, for tens of thousands of fans.','center','project-concert-1'],
+ ['assets/projects/byd/z-1-sm.webp','Brand reveal','BYD: EV launch and anamorphic 3D','A giant LED wall with the car dissolving into ribbons of light, in a converted industrial hangar.','center','project-byd'],
+ ['assets/projects/concert-1/z-1-sm.webp','Concert','The eye stadium show','A colossal screen with a giant mechanical eye staring at tens of thousands of fans, Anyma-style.','center','project-concert-1'],
  ['assets/projects/wedding-1/z-1-sm.webp','Wedding','Retro disco night','A whole ballroom turned into a 1970s disco, walls and ceiling, from the bridal entrance to the last dance.','center','project-wedding-1']];
 document.getElementById('rail').innerHTML=shows.map(c=>`<a class="card" href="projects/${c[5]}.html"><img src="${c[0]}" alt="" loading="lazy" style="object-position:${c[4]}"><span class="glare"></span><div><p class="lab">${esc(c[1])}</p><h3>${esc(c[2])}</h3><p>${esc(c[3])}</p></div></a>`).join('');
 const disc=[
