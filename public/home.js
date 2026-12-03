@@ -12,7 +12,7 @@ const disc=[
  ['3D Projection Mapping','Historic façades, landmarks and structures, with multi-projector blending at 200,000+ lumens, synchronized with live music.','assets/moodboards/abdeen/3.webp','projection-mapping'],
  ['Brand Activations & Reveals','Anamorphic depth illusions, automotive launch reveals and photorealistic CGI for tech, automotive and corporate brands.','assets/moodboards/byd/6.webp','brand-activations'],
  ['Stadium Concerts & Live Stages','Custom stage visuals, kinetic LED walls and audio-reactive loops for festival grounds and 45,000+ arenas.','assets/moodboards/concerts/4.webp','stadium-concerts'],
- ['Luxury Weddings','360° ballroom transformations, bridal entrance visual journeys, cake mapping and floral light scapes.','assets/moodboards/weddings/4.webp','luxury-weddings']];
+ ['Weddings','360° ballroom transformations, bridal entrance visual journeys, cake mapping and floral light scapes.','assets/moodboards/weddings/4.webp','luxury-weddings']];
 document.getElementById('disc').innerHTML=disc.map(d=>`<li><h3><a class="gt" href="${d[3]}.html">${esc(d[0])}</a></h3><p>${esc(d[1])}</p><img src="${d[2]}" alt="" loading="lazy"></li>`).join('');
 const steps=[
  ['Concept & vision','The idea','We start with your building and your story: sketches, references and a creative direction that fits the architecture.'],
