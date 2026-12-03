@@ -3664,3 +3664,7 @@ h1,h2,h3,h4{font-weight:600;letter-spacing:-.02em}
 .btn-primary:hover{filter:brightness(1.08);box-shadow:0 0 30px rgba(95,115,244,.5)}
 .footer{background:rgba(3,3,13,.72)}
 .preloader-logo-img{filter:brightness(0) invert(1) drop-shadow(0 0 10px rgba(90,120,255,.45))}
+/* keep the logo white in every state (hover, tap, drawer, mobile) */
+.brand-logo-img,.brand-logo-link:hover .brand-logo-img,.brand-logo-link:focus .brand-logo-img,.brand-logo-link:active .brand-logo-img,.drawer-top-bar .brand-logo-img{filter:brightness(0) invert(1) drop-shadow(0 2px 5px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(90,120,255,.35))!important}
+.brand-logo-link:hover .brand-logo-img{transform:scale(1.03)}
+.brand-logo-link:hover .brand-logo-tagline{color:var(--soft-white)}
