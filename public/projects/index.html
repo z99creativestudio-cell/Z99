@@ -126,11 +126,11 @@
 
         <!-- Horizontal Discipline Tabs -->
         <div class="case-category-pills" style="justify-content: center; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
-          <a href="../index.html" class="case-cat-pill active">All Projects</a>
-          <a href="../projection-mapping.html" class="case-cat-pill">3D Projection Mapping</a>
-          <a href="../brand-activations.html" class="case-cat-pill">Brand Activations</a>
-          <a href="../stadium-concerts.html" class="case-cat-pill">Stadium Concerts</a>
-          <a href="../luxury-weddings.html" class="case-cat-pill">Weddings</a>
+          <button type="button" class="case-cat-pill filter-btn active" data-filter="all">All Projects</button>
+          <button type="button" class="case-cat-pill filter-btn" data-filter="mapping">Projection Mapping</button>
+          <button type="button" class="case-cat-pill filter-btn" data-filter="led">LED Screens</button>
+          <button type="button" class="case-cat-pill filter-btn" data-filter="weddings">Weddings</button>
+          <button type="button" class="case-cat-pill filter-btn" data-filter="events">Events</button>
         </div>
       </div>
     </section>
@@ -142,7 +142,7 @@
         <div class="bento-grid">
           
           <!-- Project 1: Abdeen Palace -->
-          <a href="project-abdeen.html?v=6" class="bento-card col-4" data-category="mapping" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-abdeen.html?v=6" class="bento-card col-4" data-category="mapping weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/abdeen-palace.jpg" alt="Abdeen Palace 3D Projection Mapping" class="card-img" loading="lazy">
             </div>
@@ -160,7 +160,7 @@
           </a>
 
           <!-- Project 2: BYD Global -->
-          <a href="project-byd.html?v=6" class="bento-card col-4" data-category="corporate" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-byd.html?v=6" class="bento-card col-4" data-category="led events" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/moodboards/byd/19.jpg" alt="BYD Automotive 3D Reveal" class="card-img" loading="lazy">
             </div>
@@ -178,7 +178,7 @@
           </a>
 
           <!-- Project 3: Fossil Watches -->
-          <a href="project-fossil.html?v=6" class="bento-card col-4" data-category="corporate" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-fossil.html?v=6" class="bento-card col-4" data-category="events" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/moodboards/fossil/3.jpg" alt="Fossil 3D Product CGI Simulation" class="card-img" loading="lazy">
             </div>
@@ -196,7 +196,7 @@
           </a>
 
           <!-- Project: Concert 01 -->
-          <a href="project-concert-1.html" class="bento-card col-4" data-category="concerts" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-concert-1.html" class="bento-card col-4" data-category="led events" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/projects/concert-1/4.webp" alt="Concert 01 Arena Stage Visual Production" class="card-img" loading="lazy">
             </div>
@@ -214,7 +214,7 @@
           </a>
 
           <!-- Project: Concert 02 -->
-          <a href="project-concert-2.html" class="bento-card col-4" data-category="concerts" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-concert-2.html" class="bento-card col-4" data-category="led events" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/projects/concert-2/1.webp" alt="Concert 02 Electronic Arena &amp; Kinetic Stage" class="card-img" loading="lazy">
             </div>
@@ -232,7 +232,7 @@
           </a>
 
           <!-- Wedding 01 -->
-          <a href="project-sunburst.html" class="bento-card col-6" data-category="weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-sunburst.html" class="bento-card col-4" data-category="mapping weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/projects/halls/sunburst-render.jpg" alt="The Sunburst Façade" class="card-img" loading="lazy">
             </div>
@@ -249,7 +249,7 @@
             </div>
           </a>
 
-          <a href="project-red-jazz.html" class="bento-card col-6" data-category="weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-red-jazz.html" class="bento-card col-4" data-category="led weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/projects/halls/jazz-render.jpg" alt="The Red Jazz Lounge" class="card-img" loading="lazy">
             </div>
@@ -266,7 +266,7 @@
             </div>
           </a>
 
-          <a href="project-wedding-1.html?v=6" class="bento-card col-4" data-category="weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-wedding-1.html?v=6" class="bento-card col-4" data-category="mapping weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/projects/wedding-1/7.webp" alt="Royal Wedding 01 Ballroom Mapping" class="card-img" loading="lazy">
             </div>
@@ -284,7 +284,7 @@
           </a>
 
           <!-- Wedding 02 -->
-          <a href="project-wedding-2.html?v=6" class="bento-card col-4" data-category="weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-wedding-2.html?v=6" class="bento-card col-4" data-category="mapping weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/projects/wedding-2/4.webp" alt="Royal Wedding 02 Botanical Mapping" class="card-img" loading="lazy">
             </div>
@@ -302,7 +302,7 @@
           </a>
 
           <!-- Wedding 03 -->
-          <a href="project-wedding-3.html?v=6" class="bento-card col-4" data-category="weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-wedding-3.html?v=6" class="bento-card col-4" data-category="mapping weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/projects/wedding-3/5.webp" alt="Royal Wedding 03 Crystalline Splendor" class="card-img" loading="lazy">
             </div>
@@ -320,7 +320,7 @@
           </a>
 
           <!-- Wedding 04 -->
-          <a href="project-wedding-4.html?v=6" class="bento-card col-4" data-category="weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-wedding-4.html?v=6" class="bento-card col-4" data-category="mapping weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/projects/wedding-4/2.webp" alt="Royal Wedding 04 Modernist Illusions" class="card-img" loading="lazy">
             </div>
@@ -338,7 +338,7 @@
           </a>
 
           <!-- Wedding 05 -->
-          <a href="project-wedding-5.html?v=6" class="bento-card col-4" data-category="weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-wedding-5.html?v=6" class="bento-card col-4" data-category="mapping weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/projects/wedding-5/4.webp" alt="Royal Wedding 05 Emerald &amp; Gold" class="card-img" loading="lazy">
             </div>
@@ -356,7 +356,7 @@
           </a>
 
           <!-- Wedding 06 -->
-          <a href="project-wedding-6.html?v=6" class="bento-card col-4" data-category="weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-wedding-6.html?v=6" class="bento-card col-4" data-category="mapping weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/projects/wedding-6/5.webp?v=3" alt="Royal Wedding 06 Floating Dreamscape" class="card-img" loading="lazy">
             </div>
@@ -374,7 +374,7 @@
           </a>
 
           <!-- Wedding 07 -->
-          <a href="project-wedding-7.html?v=6" class="bento-card col-4" data-category="weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-wedding-7.html?v=6" class="bento-card col-4" data-category="mapping weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/projects/wedding-7/10.webp" alt="Royal Wedding 07 Baroque Illuminations" class="card-img" loading="lazy">
             </div>
@@ -392,7 +392,7 @@
           </a>
 
           <!-- Wedding 08 -->
-          <a href="project-wedding-8.html?v=6" class="bento-card col-4" data-category="weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
+          <a href="project-wedding-8.html?v=6" class="bento-card col-4" data-category="mapping weddings" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; cursor: pointer;">
             <div class="card-media-wrapper">
               <img src="../assets/projects/wedding-8/14.webp" alt="Royal Wedding 08 Grand Panoramic" class="card-img" loading="lazy">
             </div>

@@ -436,8 +436,8 @@ function initProjectFilter() {
       btn.classList.add('active');
 
       cards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        if (filter === 'all' || category === filter) {
+        const category = (card.getAttribute('data-category') || '').split(/\s+/);
+        if (filter === 'all' || category.includes(filter)) {
           card.style.display = 'flex';
           card.style.opacity = '1';
           card.style.transform = 'scale(1)';
@@ -449,6 +449,11 @@ function initProjectFilter() {
       });
     });
   });
+
+  // open a category straight from a link, e.g. projects/index.html#events
+  const want = (location.hash || '').slice(1);
+  const target = want && document.querySelector(`.filter-btn[data-filter="${CSS.escape(want)}"]`);
+  if (target && !target.classList.contains('active')) target.click();
 }
 
 function initCategoryPillsScroll() {

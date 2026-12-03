@@ -9,11 +9,11 @@ const shows=[
  ['assets/projects/wedding-8/14.webp','Wedding','360° ballroom transformations','Venues turned into living dreams with synchronized floral blooms and architectural mapping.','center','project-wedding-8']];
 document.getElementById('rail').innerHTML=shows.map(c=>`<a class="card" href="projects/${c[5]}.html"><img src="${c[0]}" alt="" loading="lazy" style="object-position:${c[4]}"><span class="glare"></span><div><p class="lab">${esc(c[1])}</p><h3>${esc(c[2])}</h3><p>${esc(c[3])}</p></div></a>`).join('');
 const disc=[
- ['3D Projection Mapping','Historic façades, landmarks and structures, with multi-projector blending at 200,000+ lumens, synchronized with live music.','assets/moodboards/abdeen/3.webp','projection-mapping'],
- ['Brand Activations & Reveals','Anamorphic depth illusions, automotive launch reveals and photorealistic CGI for tech, automotive and corporate brands.','assets/moodboards/byd/6.webp','brand-activations'],
- ['Stadium Concerts & Live Stages','Custom stage visuals, kinetic LED walls and audio-reactive loops for festival grounds and 45,000+ arenas.','assets/moodboards/concerts/4.webp','stadium-concerts'],
- ['Weddings','360° ballroom transformations, bridal entrance visual journeys, cake mapping and floral light scapes.','assets/moodboards/weddings/4.webp','luxury-weddings']];
-document.getElementById('disc').innerHTML=disc.map(d=>`<li><h3><a class="gt" href="${d[3]}.html">${esc(d[0])}</a></h3><p>${esc(d[1])}</p><img src="${d[2]}" alt="" loading="lazy"></li>`).join('');
+ ['Weddings','Bridal and groom entrance shows, full-venue visuals on walls and ceilings, projection mapping and LED screens for the whole night.','assets/moodboards/weddings/4.webp','luxury-weddings.html'],
+ ['Events','Openings, galas and corporate nights: projection mapping, LED screen content and immersive rooms built around your event.','assets/moodboards/abdeen/3.webp','projects/index.html#events'],
+ ['Concerts','Stage visuals, kinetic LED walls and audio-reactive loops for festival grounds and 45,000+ arenas.','assets/moodboards/concerts/4.webp','stadium-concerts.html'],
+ ['Brand Activations','Product reveals, anamorphic 3D depth illusions and photorealistic CGI for automotive, tech and corporate launches.','assets/moodboards/byd/6.webp','brand-activations.html']];
+document.getElementById('disc').innerHTML=disc.map(d=>`<li><h3><a class="gt" href="${d[3]}">${esc(d[0])}</a></h3><p>${esc(d[1])}</p><img src="${d[2]}" alt="" loading="lazy"></li>`).join('');
 const steps=[
  ['Concept & vision','The idea','We start with your building and your story: sketches, references and a creative direction that fits the architecture.'],
  ['On-site laser scan','Reading the building','We visit at night and measure everything: surface, light, distances, angles. Nothing is guessed.'],
