@@ -2,18 +2,6 @@
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const shows=[
- ['assets/projects/abdeen/s-1-sm.webp','Cairo · projection mapping','Abdeen Palace: royal bridal entrance','Projection mapping onto the historic palace façade, in sync with a live 50-piece orchestra.','center 62%','project-abdeen'],
- ['assets/projects/byd/s-1-sm.webp','Brand reveal','BYD: EV launch and anamorphic 3D','A giant LED wall with the car dissolving into ribbons of light, in a converted industrial hangar.','center','project-byd'],
- ['assets/projects/concert-1/s-1-sm.webp','Concert','The eye stadium show','A colossal screen with a giant mechanical eye staring at tens of thousands of fans, Anyma-style.','center','project-concert-1'],
- ['assets/projects/wedding-1/s-1-sm.webp','Wedding','Retro disco night','A whole ballroom turned into a 1970s disco, walls and ceiling, from the bridal entrance to the last dance.','center','project-wedding-1']];
-document.getElementById('rail').innerHTML=shows.map(c=>`<a class="card" href="projects/${c[5]}.html"><img src="${c[0]}" alt="" loading="lazy" style="object-position:${c[4]}"><span class="glare"></span><div><p class="lab">${esc(c[1])}</p><h3>${esc(c[2])}</h3><p>${esc(c[3])}</p></div></a>`).join('');
-const disc=[
- ['Weddings','Bridal and groom entrance shows, full-venue visuals on walls and ceilings, projection mapping and LED screens for the whole night.','assets/projects/wedding-2/s-1-sm.webp','luxury-weddings.html'],
- ['Events','Openings, galas and corporate nights: projection mapping, LED screen content and immersive rooms built around your event.','assets/projects/fossil/s-1-sm.webp','projects/index.html#events'],
- ['Concerts','Stage visuals, kinetic LED walls and audio-reactive loops for festival grounds and 45,000+ arenas.','assets/projects/concert-2/s-1-sm.webp','stadium-concerts.html'],
- ['Brand Activations','Product reveals, anamorphic 3D depth illusions and photorealistic CGI for automotive, tech and corporate launches.','assets/projects/byd/s-2-sm.webp','brand-activations.html']];
-document.getElementById('disc').innerHTML=disc.map(d=>`<li><h3><a class="gt" href="${d[3]}">${esc(d[0])}</a></h3><p>${esc(d[1])}</p><img src="${d[2]}" alt="" loading="lazy"></li>`).join('');
 const steps=[
  ['Concept & vision','The idea','We start with your building and your story: sketches, references and a creative direction that fits the architecture.'],
  ['On-site laser scan','Reading the building','We visit at night and measure everything: surface, light, distances, angles. Nothing is guessed.'],
@@ -23,7 +11,6 @@ const steps=[
  ['Live momentum','Showtime','The building disappears and the story takes over.']];
 /* pipeline storyboard: the step in view drives the big screen and the progress line */
 const stepsEl=document.getElementById('steps'),screen=document.getElementById('screen'),cap=document.getElementById('cap'),bar=document.getElementById('bar');
-stepsEl.insertAdjacentHTML('beforeend',steps.map((s,i)=>`<li class="step" data-i="${i}" tabindex="0"><img src="assets/pipeline/step${i+1}.webp" alt="" loading="lazy"><span class="lab">Step ${i+1} · ${esc(s[0])}</span><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></li>`).join(''));
 screen.insertAdjacentHTML('afterbegin',steps.map((s,i)=>`<img src="assets/pipeline/step${i+1}.webp" alt="${esc(s[1])}">`).join(''));
 const stepEls=[...stepsEl.querySelectorAll('.step')],shots=[...screen.querySelectorAll('img')];
 let cur=-1;
@@ -33,18 +20,12 @@ setStep(0);
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setStep(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
 stepEls.forEach(e=>{io.observe(e);const go=()=>{setStep(+e.dataset.i);e.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};e.addEventListener('click',go);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();go()}})});
 addEventListener('resize',()=>{const i=cur;cur=-1;setStep(i)});
-const hubs=[
- ['Primary studio · Egypt','Cairo & historic venues','Palace mappings like Abdeen, luxury weddings and automotive reveals.'],
- ['Active · Saudi Arabia','Riyadh & Jeddah','Anamorphic LED screens, conference keynotes and festival stage visuals.'],
- ['Active · UAE','Dubai & Abu Dhabi','Private gala transformations, media façades and immersive activations.'],
- ['On demand · Global','International','Mobile logistics, hardware integration and on-site calibration worldwide.']];
 /* showcase cards: tilt and a coloured glare that follows the cursor */
 document.querySelectorAll('.card').forEach(c=>{
  c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
   if(!reduce)c.style.transform=`perspective(900px) rotateY(${(x-.5)*9}deg) rotateX(${(.5-y)*9}deg)`});
  c.addEventListener('pointerleave',()=>{c.style.transform=''})});
-document.getElementById('hubgrid').innerHTML=hubs.map(h=>`<div class="hub"><p class="lab">${esc(h[0])}</p><h3>${esc(h[1])}</h3><p>${esc(h[2])}</p></div>`).join('');
 
 
 /* hall videos load and play only while on screen; tap a clip to watch it big */
