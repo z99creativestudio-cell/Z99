@@ -71,3 +71,4 @@
 
 /* rtl-bubble: keep Arabic text clear of the chat button */
 [dir=rtl] .cp-hero-text{padding-bottom:max(110px,14vh)}
+.cp-two video{width:100%;height:auto;align-self:start}
