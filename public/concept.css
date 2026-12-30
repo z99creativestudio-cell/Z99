@@ -72,3 +72,10 @@
 /* rtl-bubble: keep Arabic text clear of the chat button */
 [dir=rtl] .cp-hero-text{padding-bottom:max(110px,14vh)}
 .cp-two video{width:100%;height:auto;align-self:start}
+
+/* loop wall and build stages (Family Tree) */
+.cp-lead{display:grid;grid-template-columns:1.2fr 1fr;gap:12px clamp(28px,6vw,96px);align-items:end;margin-bottom:clamp(24px,3vw,44px)}.cp-lead h2{margin:0}.cp-lead p{font-size:clamp(17px,1.25vw,20px);line-height:1.7}
+.cp-loops{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 16px}.cp-loops video{aspect-ratio:2/3;object-fit:cover}
+.cp-loops figcaption,.cp-path figcaption{margin:0;padding:10px 0 0;font-size:16px;line-height:1.5;opacity:.85}
+.cp-steps.cp-t23 img{aspect-ratio:2/3}.cp-path{margin-top:clamp(28px,4vw,56px)}
+@media(max-width:820px){.cp-lead{grid-template-columns:1fr}.cp-v .cp-lead,.cp-v .cp-loops{padding:0 24px}.cp-loops{grid-template-columns:1fr 1fr;gap:18px 10px}.cp-loops figcaption{padding:8px 0 0;font-size:15px}}
