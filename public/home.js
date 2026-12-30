@@ -2,24 +2,18 @@
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const steps=[
- ['Concept & vision','The idea','We start with your building and your story: sketches, references and a creative direction that fits the architecture.'],
- ['On-site laser scan','Reading the building','We visit at night and measure everything: surface, light, distances, angles. Nothing is guessed.'],
- ['Computational 3D model','Rebuilding it in 3D','The façade becomes an exact digital model, so every window, arch and column is a canvas.'],
- ['Motion & soundtrack','Creating the show','Animation, effects and an original soundtrack, designed to move across the real geometry.'],
- ['Hardware deployment','Building the setup','Projectors, towers, cables and power go in, then hours of aligning until the image locks onto the walls.'],
- ['Live momentum','Showtime','The building disappears and the story takes over.']];
-/* pipeline storyboard: the step in view drives the big screen and the progress line */
-const stepsEl=document.getElementById('steps'),screen=document.getElementById('screen'),cap=document.getElementById('cap'),bar=document.getElementById('bar');
-screen.insertAdjacentHTML('afterbegin',steps.map((s,i)=>`<img src="assets/pipeline/step${i+1}.webp" alt="${esc(s[1])}">`).join(''));
-const stepEls=[...stepsEl.querySelectorAll('.step')],shots=[...screen.querySelectorAll('img')];
+/* how we work: the step you are reading (or point at) picks the picture */
+const stepEls=[...document.querySelectorAll('#steps .step')],shots=[...document.querySelectorAll('#screen .shot')];
 let cur=-1;
-function setStep(i){if(i===cur)return;cur=i;stepEls.forEach((e,k)=>e.classList.toggle('on',k===i));shots.forEach((e,k)=>e.classList.toggle('on',k===i));
- cap.textContent=`Step ${i+1} of 6 · ${steps[i][1]}`;const a=stepEls[0].offsetTop,b=stepEls[i].offsetTop;bar.style.height=(b-a+14)+'px'}
-setStep(0);
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setStep(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
-stepEls.forEach(e=>{io.observe(e);const go=()=>{setStep(+e.dataset.i);e.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};e.addEventListener('click',go);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();go()}})});
-addEventListener('resize',()=>{const i=cur;cur=-1;setStep(i)});
+function setStep(i){if(i===cur)return;cur=i;stepEls.forEach((e,k)=>e.classList.toggle('on',k===i));
+ shots.forEach((e,k)=>{e.classList.toggle('on',k===i);const v=e.querySelector('video');if(!v)return;if(k===i){if(!v.src)v.src=v.dataset.src;v.currentTime=0;if(!reduce&&v.offsetParent)v.play().catch(()=>{})}else if(v.src)v.pause()})}
+/* it walks through the steps by itself while on screen; pointing at a step stays there */
+let held=false,inView=false;
+new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView)setStep(Math.max(cur,0))},{threshold:.3}).observe(document.getElementById('screen'));
+if(!reduce)setInterval(()=>{if(inView&&!held&&!document.hidden)setStep((cur+1)%shots.length)},5500);
+const list=document.getElementById('steps');list.addEventListener('pointerenter',()=>held=true);list.addEventListener('pointerleave',()=>held=false);list.addEventListener('focusin',()=>held=true);list.addEventListener('focusout',()=>held=false);
+stepEls.forEach(e=>{const go=()=>setStep(+e.dataset.i);e.addEventListener('pointerenter',go);e.addEventListener('focus',go);e.addEventListener('click',go)});
+if(shots[0])shots[0].classList.add('on'),stepEls[0].classList.add('on');
 /* showcase cards: tilt and a coloured glare that follows the cursor */
 document.querySelectorAll('.card').forEach(c=>{
  c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
@@ -30,14 +24,7 @@ document.querySelectorAll('.card').forEach(c=>{
 
 /* hall videos load and play only while on screen; tap a clip to watch it big */
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!reduce)v.play().catch(()=>{})}else if(v.src)v.pause()}),{rootMargin:'200px 0px'});
-document.querySelectorAll('video[data-src]').forEach(v=>vio.observe(v));
-const lb=document.getElementById('lb'),lbv=document.getElementById('lbv');
-document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{lbv.src=t.dataset.full;lb.hidden=false;lbv.play().catch(()=>{})}));
-const closeLb=()=>{lb.hidden=true;lbv.pause();lbv.removeAttribute('src');lbv.load()};
-document.getElementById('lbx').addEventListener('click',closeLb);
-lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
-
+document.querySelectorAll('video[data-src]').forEach(v=>{if(!v.closest('.screen'))vio.observe(v)});
 /* background paint: click or tap any empty spot and paint splashes behind the content */
 const spl=document.getElementById('spl');let sx=spl.getContext('2d');
 /* each click throws one glossy paint splatter: a wobbly pool, tapered spikes, flying droplets and drips, blended from one brand colour into another */
@@ -96,42 +83,32 @@ function splLoop(now){sx.clearRect(0,0,spl.width,spl.height);
  if(splats.length)requestAnimationFrame(splLoop);else{splRun=false;sx.clearRect(0,0,spl.width,spl.height)}}
 /* click now drives the web pulse + knot below instead of the paint splash */
 
-/* light up the palace */
-const box=document.getElementById('cb'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-const img=new Image();img.src='assets/moodboards/abdeen/3.webp';
-const grey=document.createElement('canvas'),col=document.createElement('canvas'),mask=document.createElement('canvas'),tmp=document.createElement('canvas');
-const COLS=['255,142,114','155,61,214','90,63,217','229,72,127'];
-let W=0,H=0,last=performance.now()-5000,auto=0,ready=false,ci=0,px=null,py=null;
-function cover(c){const g=c.getContext('2d');const s=Math.max(W/img.width,H/img.height),w=img.width*s,h=img.height*s;g.drawImage(img,(W-w)/2,(H-h)*.62,w,h);return g}
-function build(){
- const dpr=Math.min(devicePixelRatio||1,2);W=Math.round(box.clientWidth*dpr);H=Math.round(box.clientHeight*dpr);
- [cv,grey,col,mask,tmp].forEach(c=>{c.width=W;c.height=H});
- if(!img.naturalWidth)return;
- const g=cover(grey),d=g.getImageData(0,0,W,H),p=d.data;
- for(let i=0;i<p.length;i+=4){const l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)*.26;p[i]=l*.9;p[i+1]=l*.88;p[i+2]=l*1.2}
- g.putImageData(d,0,0);
- const c2=cover(col),e=c2.getImageData(0,0,W,H),q=e.data;
- for(let i=0;i<q.length;i+=4){for(let k=0;k<3;k++)q[i+k]=Math.min(255,q[i+k]*1.3+10)}
- c2.putImageData(e,0,0);ready=true}
-function dab(x,y,r){const m=mask.getContext('2d'),c=COLS[ci=(ci+1)%COLS.length],gr=m.createRadialGradient(x,y,0,x,y,r);
- gr.addColorStop(0,`rgba(${c},.9)`);gr.addColorStop(.55,`rgba(${c},.5)`);gr.addColorStop(1,`rgba(${c},0)`);m.fillStyle=gr;m.beginPath();m.arc(x,y,r,0,7);m.fill()}
-function paintAt(x,y){const r=Math.max(W,H)*.075;if(px!==null){const dx=x-px,dy=y-py,n=Math.ceil(Math.hypot(dx,dy)/(r*.35));for(let i=1;i<=n;i++)dab(px+dx*i/n,py+dy*i/n,r)}else dab(x,y,r);px=x;py=y}
-box.addEventListener('pointermove',e=>{const b=box.getBoundingClientRect(),k=W/b.width;paintAt((e.clientX-b.left)*k,(e.clientY-b.top)*k);last=performance.now();document.getElementById('hint').style.opacity=0});
-box.addEventListener('pointerleave',()=>{px=py=null});
-box.addEventListener('pointerdown',e=>{box.setPointerCapture?.(e.pointerId)});
-document.getElementById('clr').addEventListener('click',e=>{e.stopPropagation();mask.getContext('2d').clearRect(0,0,W,H);px=py=null;last=performance.now()});
-function frame(t){
- if(ready){
-  if(t-last>2400&&!reduce){auto+=.011;paintAt(W*(.5+.42*Math.sin(auto*1.3)),H*(.42+.3*Math.sin(auto*2.1+1)))}
-  const m=mask.getContext('2d');m.globalCompositeOperation='destination-out';m.fillStyle='rgba(0,0,0,.006)';m.fillRect(0,0,W,H);m.globalCompositeOperation='source-over';
-  ctx.drawImage(grey,0,0);
-  const tc=tmp.getContext('2d');tc.globalCompositeOperation='source-over';tc.clearRect(0,0,W,H);tc.drawImage(col,0,0);tc.globalCompositeOperation='destination-in';tc.drawImage(mask,0,0);
-  ctx.drawImage(tmp,0,0);ctx.globalCompositeOperation='screen';ctx.globalAlpha=.28;ctx.drawImage(mask,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
- requestAnimationFrame(frame)}
-img.onload=()=>{build();if(reduce)for(let i=0;i<40;i++)dab(W*(.1+.8*i/40),H*(.45+.25*Math.sin(i)),Math.max(W,H)*.08)};
-const ro=new ResizeObserver(()=>{px=py=null;build()});ro.observe(box);
-requestAnimationFrame(frame);
-
+/* turn on the lights: each window stays lit once touched; when all are lit the facade opens */
+{const box=document.getElementById('house'),cv=document.getElementById('hc'),vid=document.getElementById('hv'),num=document.getElementById('hn');
+const cx=cv.getContext('2d'),lit=new Image(),U=1400,V=709,X=[0,167,320,473,627,780,933,1086,1239,1400],Y=[0,182,314,446,579,709];
+cv.width=1600;cv.height=810;
+const cells=[];for(let r=0;r<5;r++)for(let c=0;c<9;c++){if(r>2&&c>2&&c<6)continue;cells.push({x:X[c],y:Y[r],w:X[c+1]-X[c],h:Y[r+1]-Y[r],on:0,a:0})}
+cells.push({x:460,y:437,w:485,h:272,on:0,a:0});
+let run=false,opened=false,touched=false,seen=false,demo=0;
+const txt=()=>{const n=cells.filter(c=>c.on).length;num.textContent=opened?'Everyone is home.':`${n} of ${cells.length} windows`;return n};
+function draw(){let busy=false;cx.clearRect(0,0,1600,810);const kx=1600/U,ky=810/V;
+ if(lit.naturalWidth)for(const c of cells){const g=c.on?1:0;if(c.a!==g){c.a+=Math.sign(g-c.a)*Math.min(Math.abs(g-c.a),reduce?1:g?.07:.05);busy=true}
+  if(c.a>0){const f=c.on&&c.a<1&&!reduce?c.a*(.75+.25*Math.sin(c.a*26)):c.a;cx.globalAlpha=Math.max(0,Math.min(1,f));const x=c.x*kx,y=c.y*ky,w=c.w*kx,h=c.h*ky;cx.drawImage(lit,x,y,w,h,x,y,w,h)}}
+ cx.globalAlpha=1;if(busy)requestAnimationFrame(draw);else run=false}
+const go=()=>{if(!run){run=true;requestAnimationFrame(draw)}};
+function on(c){if(!c||c.on||opened)return;c.on=1;go();if(txt()===cells.length)open()}
+function open(){opened=true;setTimeout(()=>{if(!opened)return;txt();vid.currentTime=0;box.classList.add('open');if(reduce)vid.currentTime=4.5;else vid.play().catch(()=>{})},1100)}
+function off(){opened=false;box.classList.remove('open');vid.pause();cells.forEach(c=>c.on=0);txt();go()}
+const at=e=>{const b=box.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*U,y=(e.clientY-b.top)/b.height*V;return cells.find((c,i)=>i===cells.length-1&&x>=c.x&&x<c.x+c.w&&y>=c.y&&y<c.y+c.h)||cells.find(c=>x>=c.x&&x<c.x+c.w&&y>=c.y&&y<c.y+c.h)};
+const hit=e=>{touched=true;on(at(e))};
+box.addEventListener('pointermove',hit);box.addEventListener('pointerdown',hit);
+document.getElementById('hoff').addEventListener('click',()=>{touched=true;off()});
+document.getElementById('hall').addEventListener('click',()=>{touched=true;if(opened)off();const l=cells.filter(c=>!c.on).sort(()=>Math.random()-.5);l.forEach((c,i)=>setTimeout(()=>on(c),reduce?0:i*45))});
+/* a few people come home by themselves, so the idea is clear before anyone touches it */
+const DEMO=[9,1,22,6,40];
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;if(!lit.src){lit.src='assets/home/house-lit.webp';lit.onload=go;vid.preload='auto'}
+ if(!seen&&es[0].intersectionRatio>.4){seen=true;o.disconnect();const t=setInterval(()=>{if(touched||demo>=DEMO.length)return clearInterval(t);on(cells[DEMO[demo++]])},700)}},{threshold:[0,.45],rootMargin:'0px'}).observe(box);
+txt()}
 
 /* interactive web + backlight: a moving net of points in the brand colours that bends toward the cursor, with a soft light following it */
 {
@@ -161,7 +138,7 @@ const LINK=150,PULL=220,KNOT=280;
 /* click: the nearby web snaps tight into a knot and springs back, while a ring of light runs out through the lines (peach near, indigo far) */
 let hits=[];
 function mix(t){t=Math.max(0,Math.min(1,t))*(COLS.length-1);const i=Math.min(COLS.length-2,Math.floor(t)),f=t-i,a=COLS[i],b=COLS[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}
-addEventListener('click',e=>{if(e.target.closest('a,button,.card,.step,.cbox,.disc img,.screen,.cine img,.hv,.tile,.lb'))return;if(getSelection().toString())return;
+addEventListener('click',e=>{if(e.target.closest('a,button,.step,.house,.screen,.cine img'))return;if(getSelection().toString())return;
  hits.push({x:e.clientX,y:e.clientY,t0:performance.now(),R:Math.hypot(Math.max(e.clientX,W-e.clientX),Math.max(e.clientY,H-e.clientY))});if(hits.length>4)hits.shift();
  wake()});
 function knotAmt(t){if(t<110)return t/110;t-=110;return Math.exp(-t/320)*Math.cos(t/105)}

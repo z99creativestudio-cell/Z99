@@ -108,11 +108,6 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .card p{color:#cfc8d8;font-size:15px;margin-top:8px;line-height:1.55}
 
 .paint .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:28px}
-.cbox{position:relative;height:clamp(380px,56vw,680px);border-radius:20px;overflow:hidden;touch-action:none;background:#05040a;border:1px solid var(--line)}
-.cbox canvas{position:absolute;inset:0;width:100%;height:100%}
-.hint{position:absolute;left:18px;bottom:18px;background:rgba(8,7,15,.75);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;pointer-events:none;transition:opacity .4s}
-.clear{position:absolute;right:16px;bottom:16px;background:rgba(8,7,15,.75);color:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:0 20px;min-height:44px;font:400 14px Sora;cursor:pointer}
-
 .disc{list-style:none;padding:0;margin-top:46px;border-top:1px solid var(--line)}
 .disc li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 300px;gap:clamp(20px,3vw,48px);align-items:center;padding-block:30px;border-bottom:1px solid var(--line)}
 .disc h3{font-size:clamp(28px,3.2vw,44px)}
@@ -198,103 +193,106 @@ footer small{color:var(--mist);font-size:13px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .nr{display:flex;align-items:center;gap:12px}.ln{font:400 14px/1 Alexandria,"Segoe UI",Tahoma,sans-serif;border:1px solid var(--line);border-radius:999px;padding:12px 16px;white-space:nowrap}
 .qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(30px,6vw,90px)}.qa .sl{list-style:none;padding:0;margin-top:26px;display:grid;gap:12px}.qa .sl a{border-bottom:1px solid var(--line);padding-bottom:3px}.qa .sl a:hover{color:var(--ember)}.qa details{border-bottom:1px solid var(--line);padding-block:20px}.qa summary{cursor:pointer;font-weight:600;font-size:18px}.qa details p{color:var(--mist);margin-top:12px}@media(max-width:720px){.qa{grid-template-columns:1fr}}
+/* home v2 */
+section{scroll-margin-top:20px}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);margin-top:44px}
+.dv{position:relative;display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#05040a}
+.dv video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.dv:hover video{transform:scale(1.03)}
+.dv:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(5,5,18,.9))}
+.dt{position:absolute;z-index:1;left:clamp(18px,2.4vw,34px);right:clamp(18px,2.4vw,34px);bottom:clamp(18px,2.4vw,32px)}
+.dt strong{display:block;font-weight:600;font-size:clamp(34px,4.4vw,64px);letter-spacing:-.03em;line-height:1.05}
+.dt em{display:block;font-style:normal;color:#dcd6e4;font-size:clamp(15px,1.25vw,18px);line-height:1.5;margin-top:10px;max-width:26em}
+.dl{list-style:none;padding:0;margin-top:14px}
+.dl li+li{border-top:1px solid var(--line)}
+.dl a{display:flex;align-items:center;gap:18px;padding-block:14px}
+.dl img{width:92px;height:64px;object-fit:cover;border-radius:10px;flex:none;transition:transform .3s}
+.dl a:hover img{transform:scale(1.05)}
+.dl span{color:var(--mist);font-size:15px;line-height:1.45}
+.dl b{display:block;font-weight:600;font-size:18px;color:var(--ivory)}
+.more{display:inline-block;margin-top:10px;padding-block:10px;color:var(--ember);font-weight:400;border-bottom:1px solid currentColor;line-height:1.2}
+.head2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(24px,5vw,80px);align-items:end}
+.head2 h2{margin-top:0}
+.house{position:relative;margin-top:36px;border-radius:20px;overflow:hidden;background:#04060f;aspect-ratio:1600/810;touch-action:pan-y;cursor:crosshair}
+.house>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.house video{opacity:0;transition:opacity .5s;pointer-events:none}.house.open video{opacity:1}
+.hbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;color:var(--mist);font-variant-numeric:tabular-nums}
+.hb{display:flex;gap:10px}.hbar button{border:0;color:inherit;font-family:Sora}.hbar .b2{border:1px solid rgba(243,238,230,.4);background:none;color:var(--ivory)}.hbar .b1{color:#fff}
+.svc{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.svc a{position:relative;display:block;aspect-ratio:9/15;border-radius:18px;overflow:hidden;background:#05040a}
+.svc img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.svc a:hover img{transform:scale(1.04)}
+.svc a:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(5,5,18,.94) 88%)}
+.svc a>span{position:absolute;z-index:1;left:20px;right:20px;bottom:22px}
+.svc h3{font-size:clamp(20px,1.9vw,27px)}.svc p{color:#cfc8d8;font-size:15px;line-height:1.5;margin-top:8px}
+.cinew{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.screen{aspect-ratio:4/3;border:0}
+.shot{position:absolute;inset:0;opacity:0;transition:opacity .6s}.shot.on{opacity:1}
+.screen .shot :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transform:none;display:block}
+.steps:before{display:none}.steps{padding-left:0}.step:before{display:none!important}
+.step{min-height:0;padding:22px 0;border-top:1px solid var(--line)}.step:first-child{border-top:0;padding-top:0}
+.step h3{display:flex;gap:18px;margin-top:0;align-items:baseline}.step h3 span{color:var(--ember);min-width:1em}
+.step p{margin-left:calc(1em + 26px);margin-top:8px}
+.step{opacity:.55}.sm{display:none}
+.about .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:960px){.story{grid-template-columns:1fr}.screen{display:none}.step{opacity:1;padding:0 0 40px;border:0}.sm{display:block;margin-bottom:16px}.sm :is(img,video){display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:0}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.doors,.head2{grid-template-columns:1fr}.doors{gap:56px}.svc{gap:10px}.svc a{aspect-ratio:9/16}.svc a>span{left:14px;right:14px;bottom:16px}.svc p{font-size:13px}.house{border-radius:12px;margin-inline:-8px}.about .stats{grid-template-columns:1fr}.about .stats div,.about .stats div:nth-child(n){border:0;border-top:1px solid var(--line);padding:18px 0;margin:0;display:flex;align-items:baseline;gap:18px}.about .stats b{min-width:1.6em}.about .stats span{margin:0}.hbar .btn{padding-inline:18px;min-height:46px}}
 </style>
+  <link rel="stylesheet" href="nav.css?v=1">
+  <script defer src="nav.js?v=1"></script>
 </head>
 <body>
 <canvas id="web" aria-hidden="true"></canvas><canvas id="spl" aria-hidden="true"></canvas>
-<nav class="g"><div class="w"><a class="brand" href="#top"><img src="assets/brand/z99-logo-blend-small.webp?v=20" alt="Z99" width="82" height="34"><span>CREATIVE<br>STUDIO</span></a><ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#halls">Wedding halls</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#contact">Contact</a></li></ul><span class="nr"><a class="ln" href="/ar" lang="ar">العربية</a><a class="btn b1" href="#contact">Let's talk</a></span></div></nav>
+<!--nav--><header class="zn"><div class="zn-w"><a class="zn-b" href="#top" aria-label="Z99 Creative Studio"><img src="assets/brand/z99-logo-blend-small.webp?v=20" alt="Z99" width="82" height="34"><span>CREATIVE<br>STUDIO</span></a><div class="zn-m" id="znMenu" role="navigation" aria-label="Main"><a href="projects/index.html">Projects</a><a href="luxury-weddings.html">Weddings</a><a href="projects/index.html#events">Events</a><a href="#services">Services</a><a href="#process">How we work</a><a href="#about">About</a></div><div class="zn-r"><a class="zn-l" href="/ar" lang="ar">العربية</a><a class="zn-c" href="#contact">Let’s talk</a><button class="zn-t" type="button" aria-label="Menu" aria-expanded="false" aria-controls="znMenu"><i></i><i></i></button></div></div></header><!--/nav-->
 
 <header class="hero g" id="top">
  <div class="stage" id="stage"><img src="assets/brand/z99-logo-blend.webp?v=20" alt="Z99 logo" width="1400" height="579"></div>
- <p class="lab">Z99 Creative Studio</p>
  <h1>Every surface has a story <b class="gt">waiting to be told.</b></h1>
- <p class="sub">3D projection mapping, concerts, weddings, brand reveals and immersive environments.</p>
- <div class="row"><a class="btn b1" href="https://www.youtube.com/watch?v=6-HUUaqAr_Q">Watch the showreel</a><a class="btn b2" href="#work">Explore projects</a></div>
- <p class="tip">Click anywhere on the background to send light through the web.</p>
+ <p class="sub">We design projection mapping, screen content and full 3D shows for weddings and events in Egypt and the Gulf.</p>
+ <div class="row"><a class="btn b1" href="#work">See the work</a><a class="btn b2" href="https://www.youtube.com/watch?v=6-HUUaqAr_Q">Watch the showreel</a></div>
 </header>
 
-<section class="about g" id="about"><div class="w">
- <div class="cols"><div><p class="lab">About Z99</p><h2>We turn architecture into emotion.</h2></div>
- <div class="sub"><p>Z99 is a creative studio in Cairo, founded by art director Eslam Elbably. We design immersive experiences for weddings and events in Egypt and the Gulf: 3D projection mapping, anamorphic 3D visuals, LED screen content, dome and 360° projection, water-screen shows, media façades and end-to-end show production.</p><p>From monumental palace mappings to stadium festival stages, Z99 merges spatial geometry, computational art and cinematic storytelling.</p></div></div>
- <div class="stats">
-  <div><b class="gt">6</b><span>Years in 3D</span><small>The experience behind every show.</small></div>
-  <div><b class="gt">15</b><span>Projects &amp; concepts</span><small>All of them are on this site.</small></div>
-  <div><b class="gt">360°</b><span>Walls, ceiling, floor</span><small>One picture around the guests.</small></div>
-  <div><b class="gt">2</b><span>Languages</span><small>Arabic and English, from the idea to the screen.</small></div>
- </div></div></section>
-
-<div class="cine"><img src="assets/showreel-thumbnail.webp" alt="Z99 showreel frame">
- <div class="txt g"><div class="w" style="width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap"><div><p class="lab">Showreel 2026</p><h2>Sample of what we can do.</h2><p class="sub">High-impact visuals, architectural illusions and precisely synchronized screen mapping.</p></div><a class="play" href="https://www.youtube.com/watch?v=6-HUUaqAr_Q" aria-label="Play the showreel on YouTube">▶</a></div></div></div>
-
-<section class="g" id="halls"><div class="w">
- <div class="top"><div><p class="lab">Featured · wedding concepts</p><h2>Two halls, two worlds.</h2></div><p class="sub" style="max-width:30em">Full venue concepts designed and rendered in-house: the space, the screens and every visual that plays on them.</p></div>
-
- <article class="hall">
-  <div class="hv"><video data-src="assets/projects/halls/sunburst-render.mp4" poster="assets/projects/halls/sunburst-render.jpg" muted loop playsinline preload="none" aria-label="The Sunburst Façade, full render"></video></div>
-  <div class="hi">
-   <p class="lab">Façade projection mapping · wedding</p>
-   <h3>The Sunburst Façade</h3>
-   <p class="desc">A villa façade becomes the screen. The show is mapped around the stained-glass window and every ledge: smiling suns open their eyes, a sunrise rolls in over the waves, then vinyl and speakers take over for the party.</p>
-   <p class="lab vlab">Visuals in this hall</p>
-   <div class="clips tall">
-    <button class="tile" type="button" data-full="assets/projects/halls/sunburst-suns.mp4"><video data-src="assets/projects/halls/sunburst-suns.mp4" poster="assets/projects/halls/sunburst-suns.jpg" muted loop playsinline preload="none"></video><span>Sun faces</span></button>
-    <button class="tile" type="button" data-full="assets/projects/halls/sunburst-waves.mp4"><video data-src="assets/projects/halls/sunburst-waves.mp4" poster="assets/projects/halls/sunburst-waves.jpg" muted loop playsinline preload="none"></video><span>Sunrise waves</span></button>
-    <button class="tile" type="button" data-full="assets/projects/halls/sunburst-vinyl.mp4"><video data-src="assets/projects/halls/sunburst-vinyl.mp4" poster="assets/projects/halls/sunburst-vinyl.jpg" muted loop playsinline preload="none"></video><span>Golden vinyl</span></button>
-    <button class="tile" type="button" data-full="assets/projects/halls/sunburst-speakers.mp4"><video data-src="assets/projects/halls/sunburst-speakers.mp4" poster="assets/projects/halls/sunburst-speakers.jpg" muted loop playsinline preload="none"></video><span>Speaker wall</span></button>
-   </div>
-  </div>
- </article>
-
- <article class="hall rev">
-  <div class="hv"><video data-src="assets/projects/halls/jazz-render.mp4" poster="assets/projects/halls/jazz-render.jpg" muted loop playsinline preload="none" aria-label="The Red Jazz Lounge, full render"></video></div>
-  <div class="hi">
-   <p class="lab">Arch screen &amp; lounge · wedding</p>
-   <h3>The Red Jazz Lounge</h3>
-   <p class="desc">A red lounge built around a giant arch. Behind the stage, a band of cats plays jazz, a cow in sunglasses takes the spotlight and painted skies drift past, from the aisle all the way to the lounge.</p>
-   <p class="lab vlab">More angles</p>
-   <div class="clips angles">
-    <button class="tile" type="button" data-full="assets/projects/halls/jazz-lounge.mp4"><video data-src="assets/projects/halls/jazz-lounge.mp4" poster="assets/projects/halls/jazz-lounge.jpg" muted loop playsinline preload="none"></video><span>The lounge</span></button>
-    <button class="tile" type="button" data-full="assets/projects/halls/jazz-stage.mp4"><video data-src="assets/projects/halls/jazz-stage.mp4" poster="assets/projects/halls/jazz-stage.jpg" muted loop playsinline preload="none"></video><span>The stage</span></button>
-   </div>
-   <p class="lab vlab">Visuals in this hall</p>
-   <div class="clips wide">
-    <button class="tile" type="button" data-full="assets/projects/halls/jazz-cats.mp4"><video data-src="assets/projects/halls/jazz-cats.mp4" poster="assets/projects/halls/jazz-cats.jpg" muted loop playsinline preload="none"></video><span>Jazz cats</span></button>
-    <button class="tile" type="button" data-full="assets/projects/halls/jazz-cow.mp4"><video data-src="assets/projects/halls/jazz-cow.mp4" poster="assets/projects/halls/jazz-cow.jpg" muted loop playsinline preload="none"></video><span>Cow in shades</span></button>
-   </div>
-  </div>
- </article>
+<section class="g" id="work"><div class="w">
+ <div class="top"><h2>Is it a wedding or an event?</h2><a class="btn b2" href="projects/index.html">All projects</a></div>
+ <div class="doors"><article class="door"><a class="dv" href="luxury-weddings.html"><video data-src="assets/projects/halls/sunburst-render.mp4" poster="assets/projects/halls/sunburst-render.jpg" muted loop playsinline preload="none" aria-label="Sunburst, projection mapping on a palace for a wedding"></video><span class="dt"><strong>Weddings</strong><em>Entrances, façades and whole halls that tell your story.</em></span></a><ul class="dl"><li><a href="projects/project-sunburst.html"><img src="assets/projects/films/sun-r2.webp" alt="" loading="lazy"><span><b>Sunburst</b>A palace by the sea with four different looks</span></a></li><li><a href="projects/project-red-jazz.html"><img src="assets/projects/films/jazz-show.jpg" alt="" loading="lazy"><span><b>Red Jazz</b>A hall where every arch is a jazz club</span></a></li><li><a href="projects/project-two-walls.html"><img src="assets/projects/films/walls-film.jpg" alt="" loading="lazy"><span><b>Two Walls</b>A love story in the corner of a room</span></a></li></ul><a class="more" href="luxury-weddings.html">All weddings</a></article><article class="door"><a class="dv" href="projects/index.html#events"><video data-src="assets/projects/films/building-show.mp4" poster="assets/projects/films/building-show.jpg" muted loop playsinline preload="none" aria-label="The Building, a real estate launch show"></video><span class="dt"><strong>Events</strong><em>Launches, reveals and live shows built around what you want people to remember.</em></span></a><ul class="dl"><li><a href="projects/project-the-building.html"><img src="assets/projects/films/building-2.jpg" alt="" loading="lazy"><span><b>The Building</b>A launch show where the building is the screen</span></a></li><li><a href="projects/project-the-can.html"><img src="assets/projects/films/can-show.jpg" alt="" loading="lazy"><span><b>The Can</b>An eight metre can. Unofficial Pepsi concept</span></a></li><li><a href="projects/project-room-tricks.html"><img src="assets/projects/films/room-3-film.jpg" alt="" loading="lazy"><span><b>Room Tricks</b>Three mapping stories on a bedroom wall</span></a></li></ul><a class="more" href="projects/index.html#events">All events</a></article></div>
 </div></section>
 
-
-<section class="g" id="work"><div class="w">
- <div class="top"><div><p class="lab">Visual showcase</p><h2>Moments of pure illusion.</h2></div><span class="swipe">SWIPE →</span><a class="btn b2" href="projects/index.html">All projects</a></div>
- <div class="rail" id="rail"><a class="card" href="projects/project-the-building.html"><img src="assets/projects/films/building-2.jpg" alt="The Building" loading="lazy" style="object-position:center"><span class="glare"></span><div><p class="lab">Concept · real estate launch</p><h3>The Building</h3><p>A façade that gets drawn, breaks apart, fills with people and opens like a gate.</p></div></a><a class="card" href="projects/project-two-walls.html"><img src="assets/projects/films/walls-film.jpg" alt="Two Walls" loading="lazy" style="object-position:center"><span class="glare"></span><div><p class="lab">Concept · wedding</p><h3>Two Walls</h3><p>A love story told by two lines of light in the corner of a room.</p></div></a><a class="card" href="projects/project-the-can.html"><img src="assets/projects/films/can-show.jpg" alt="The Can" loading="lazy" style="object-position:center"><span class="glare"></span><div><p class="lab">Concept · product launch</p><h3>The Can</h3><p>An eight metre can that turns into a speaker, a party and a cold drink. Unofficial Pepsi concept.</p></div></a><a class="card" href="projects/project-room-tricks.html"><img src="assets/projects/films/room-3-film.jpg" alt="Room Tricks" loading="lazy" style="object-position:center"><span class="glare"></span><div><p class="lab">Concept · projection mapping</p><h3>Room Tricks</h3><p>Three mapping stories made at home with one projector.</p></div></a><a class="card" href="projects/project-abdeen.html"><img src="assets/projects/abdeen/s-1-sm.webp" alt="Abdeen Palace projection mapping concept" loading="lazy" style="object-position:center 62%"><span class="glare"></span><div><p class="lab">Concept · projection mapping</p><h3>Abdeen Palace: royal bridal entrance</h3><p>A royal entrance designed for the historic palace façade and a live orchestra.</p></div></a><a class="card" href="projects/project-byd.html"><img src="assets/projects/byd/s-1-sm.webp" alt="Car reveal on a giant LED wall" loading="lazy" style="object-position:center"><span class="glare"></span><div><p class="lab">Concept · car reveal</p><h3>BYD: EV launch and anamorphic 3D</h3><p>A giant LED wall with the car dissolving into ribbons of light, in a converted industrial hangar.</p></div></a><a class="card" href="projects/project-concert-1.html"><img src="assets/projects/concert-1/s-1-sm.webp" alt="Stadium concert screen visuals" loading="lazy" style="object-position:center"><span class="glare"></span><div><p class="lab">Concert</p><h3>The eye stadium show</h3><p>A colossal screen with a giant mechanical eye staring at tens of thousands of fans, Anyma-style.</p></div></a><a class="card" href="projects/project-wedding-1.html"><img src="assets/projects/wedding-1/s-1-sm.webp" alt="Retro disco wedding ballroom visuals" loading="lazy" style="object-position:center"><span class="glare"></span><div><p class="lab">Wedding</p><h3>Retro disco night</h3><p>A whole ballroom turned into a 1970s disco, walls and ceiling, from the bridal entrance to the last dance.</p></div></a></div></div></section>
-
-<div class="lb" id="lb" hidden><button class="lbx" id="lbx" type="button" aria-label="Close">Close</button><video id="lbv" muted loop playsinline controls></video></div>
-
-<section class="paint g" id="light"><div class="w">
- <div class="head"><div><p class="lab">Try it</p><h2>Light up Abdeen Palace.</h2></div><p class="sub">Every show starts with a dark building. Move your mouse, or drag a finger, and project colour onto it.</p></div>
- <div class="cbox" id="cb"><canvas id="cv"></canvas><span class="hint" id="hint">Move or drag to project light</span><button class="clear" id="clr" type="button">Lights off</button></div></div></section>
+<section class="g" id="light"><div class="w">
+ <div class="head2"><h2>Turn on the lights.</h2><p class="sub">This is the façade from The Building, before the show. Run your mouse or finger over the windows to see who lives there. Light them all and it opens.</p></div>
+ <div class="house" id="house"><img src="assets/home/house-lines.webp" alt="Building façade drawn in blue lines, with dark windows" width="1600" height="810" loading="lazy"><canvas id="hc" aria-hidden="true"></canvas><video id="hv" src="assets/projects/films/building-4.mp4" muted playsinline preload="none" aria-label="The façade opens and shows the city behind it"></video></div>
+ <div class="hbar"><span id="hn" aria-live="polite">0 of 40 windows</span><span class="hb"><button class="btn b2" id="hoff" type="button">Lights off</button><button class="btn b1" id="hall" type="button">Light them all</button></span></div>
+</div></section>
 
 <section class="g" id="services"><div class="w">
- <p class="lab">What we do</p><h2>Weddings, events, concerts and brand activations.</h2>
- <ul class="disc" id="disc"><li><h3><a class="gt" href="luxury-weddings.html">Weddings</a></h3><p>Bridal and groom entrance shows, full-venue visuals on walls and ceilings, projection mapping and LED screens for the whole night.</p><img src="assets/projects/wedding-2/s-1-sm.webp" alt="" loading="lazy"></li><li><h3><a class="gt" href="projects/index.html#events">Events</a></h3><p>Openings, galas and corporate nights: projection mapping, LED screen content and immersive rooms built around your event.</p><img src="assets/projects/fossil/s-1-sm.webp" alt="" loading="lazy"></li><li><h3><a class="gt" href="stadium-concerts.html">Concerts</a></h3><p>Stage visuals, kinetic LED walls and audio-reactive loops for festival grounds and 45,000+ arenas.</p><img src="assets/projects/concert-2/s-1-sm.webp" alt="" loading="lazy"></li><li><h3><a class="gt" href="brand-activations.html">Brand Activations</a></h3><p>Product reveals, anamorphic 3D depth illusions and photorealistic CGI for automotive, tech and corporate launches.</p><img src="assets/projects/byd/s-2-sm.webp" alt="" loading="lazy"></li></ul></div></section>
+ <h2>What we do</h2>
+ <ul class="svc"><li><a href="luxury-weddings.html"><img src="assets/home/svc-weddings.webp" alt="" loading="lazy" width="760" height="1351"><span><h3>Weddings</h3><p>Couple entrances, mapped façades, screens and ceilings for the whole night.</p></span></a></li><li><a href="projects/index.html#events"><img src="assets/home/svc-events.webp" alt="" loading="lazy" width="760" height="1351"><span><h3>Events</h3><p>Openings, launches and gala nights, from the idea to the files on the server.</p></span></a></li><li><a href="stadium-concerts.html"><img src="assets/home/svc-concerts.webp" alt="" loading="lazy" width="760" height="1351"><span><h3>Concerts</h3><p>Stage screens and visuals that move with the music.</p></span></a></li><li><a href="brand-activations.html"><img src="assets/home/svc-brands.webp" alt="" loading="lazy" width="760" height="1351"><span><h3>Brand activations</h3><p>Product reveals that turn the product itself into the show.</p></span></a></li></ul></div></section>
+
+<div class="cine" id="showreel"><img src="assets/showreel-thumbnail.webp" alt="Frame from the Z99 showreel" loading="lazy">
+ <div class="txt g"><div class="w cinew"><div><h2>The showreel</h2><p class="sub">Our work in one video.</p></div><a class="play" href="https://www.youtube.com/watch?v=6-HUUaqAr_Q" aria-label="Play the showreel on YouTube">▶</a></div></div></div>
 
 <section class="g" id="process"><div class="w">
- <p class="lab">How we work</p><h2>The Z99 production pipeline.</h2>
- <p class="sub" style="margin-top:16px">From the first sketch to the live show, in six steps.</p>
- <div class="story"><div class="screen" id="screen"><span class="cap" id="cap">Step 1 of 6</span></div><ol class="steps" id="steps"><span class="bar" id="bar"></span><li class="step" data-i="0" tabindex="0"><img src="assets/pipeline/step1.webp" alt="" loading="lazy"><span class="lab">Step 1 · Concept &amp; vision</span><h3>The idea</h3><p>We start with your building and your story: sketches, references and a creative direction that fits the architecture.</p></li><li class="step" data-i="1" tabindex="0"><img src="assets/pipeline/step2.webp" alt="" loading="lazy"><span class="lab">Step 2 · On-site laser scan</span><h3>Reading the building</h3><p>We visit at night and measure everything: surface, light, distances, angles. Nothing is guessed.</p></li><li class="step" data-i="2" tabindex="0"><img src="assets/pipeline/step3.webp" alt="" loading="lazy"><span class="lab">Step 3 · Computational 3D model</span><h3>Rebuilding it in 3D</h3><p>The façade becomes an exact digital model, so every window, arch and column is a canvas.</p></li><li class="step" data-i="3" tabindex="0"><img src="assets/pipeline/step4.webp" alt="" loading="lazy"><span class="lab">Step 4 · Motion &amp; soundtrack</span><h3>Creating the show</h3><p>Animation, effects and an original soundtrack, designed to move across the real geometry.</p></li><li class="step" data-i="4" tabindex="0"><img src="assets/pipeline/step5.webp" alt="" loading="lazy"><span class="lab">Step 5 · Hardware deployment</span><h3>Building the setup</h3><p>Projectors, towers, cables and power go in, then hours of aligning until the image locks onto the walls.</p></li><li class="step" data-i="5" tabindex="0"><img src="assets/pipeline/step6.webp" alt="" loading="lazy"><span class="lab">Step 6 · Live momentum</span><h3>Showtime</h3><p>The building disappears and the story takes over.</p></li></ol></div></div></section>
+ <h2>How we work</h2>
+ <p class="sub" style="margin-top:16px">Six steps, shown on our own projects.</p>
+ <div class="story"><div class="screen" id="screen"><div class="shot"><img src="assets/home/step-idea.webp" alt="Character sketches and storyboard for Room Tricks" loading="lazy"></div><div class="shot"><video data-src="assets/home/step-measure.mp4" poster="assets/home/step-measure.jpg" muted loop playsinline preload="none" aria-label="Z99 test card finding the AC and the picture frames on a wall"></video></div><div class="shot"><video data-src="assets/projects/films/building-making.mp4" poster="assets/projects/films/building-making.jpg" muted loop playsinline preload="none" aria-label="The Building being modelled in 3D"></video></div><div class="shot"><video data-src="assets/projects/films/building-2.mp4" poster="assets/projects/films/building-2.jpg" muted loop playsinline preload="none" aria-label="The façade breaking apart, visual for The Building"></video></div><div class="shot"><video data-src="assets/home/step-align.mp4" poster="assets/home/step-align.jpg" muted loop playsinline preload="none" aria-label="Eslam lining up a projected cube on the corner of a room"></video></div><div class="shot"><video data-src="assets/projects/films/building-show.mp4" poster="assets/projects/films/building-show.jpg" muted loop playsinline preload="none" aria-label="The Building show with its audience"></video></div></div><ol class="steps" id="steps"><li class="step" data-i="0" tabindex="0"><div class="sm"><img src="assets/home/step-idea.webp" alt="Character sketches and storyboard for Room Tricks" loading="lazy"></div><h3><span>1</span>The idea</h3><p>We start with your venue and your story: sketches, references and one idea you can explain in a sentence.</p></li><li class="step" data-i="1" tabindex="0"><div class="sm"><video data-src="assets/home/step-measure.mp4" poster="assets/home/step-measure.jpg" muted loop playsinline preload="none" aria-label="Z99 test card finding the AC and the picture frames on a wall"></video></div><h3><span>2</span>Reading the surface</h3><p>We measure the wall and everything on it: windows, columns, even the air conditioner.</p></li><li class="step" data-i="2" tabindex="0"><div class="sm"><video data-src="assets/projects/films/building-making.mp4" poster="assets/projects/films/building-making.jpg" muted loop playsinline preload="none" aria-label="The Building being modelled in 3D"></video></div><h3><span>3</span>Building it in 3D</h3><p>The venue goes into 3D at real size, so you see the night before anything is built.</p></li><li class="step" data-i="3" tabindex="0"><div class="sm"><video data-src="assets/projects/films/building-2.mp4" poster="assets/projects/films/building-2.jpg" muted loop playsinline preload="none" aria-label="The façade breaking apart, visual for The Building"></video></div><h3><span>4</span>Making the visuals</h3><p>Animation and sound, made for the exact shape of the surface.</p></li><li class="step" data-i="4" tabindex="0"><div class="sm"><video data-src="assets/home/step-align.mp4" poster="assets/home/step-align.jpg" muted loop playsinline preload="none" aria-label="Eslam lining up a projected cube on the corner of a room"></video></div><h3><span>5</span>Lining it up</h3><p>On site, we pull the image into place by hand until the light sits on the wall.</p></li><li class="step" data-i="5" tabindex="0"><div class="sm"><video data-src="assets/projects/films/building-show.mp4" poster="assets/projects/films/building-show.jpg" muted loop playsinline preload="none" aria-label="The Building show with its audience"></video></div><h3><span>6</span>Showtime</h3><p>The lights go down and the surface starts to move.</p></li></ol></div></div></section>
 
-<section class="g" id="hubs"><div class="w">
- <div class="top"><div><p class="lab">Where we work</p><h2>From Cairo to the Gulf.</h2></div><p class="sub" style="max-width:30em">Based in Cairo. We design the show here and work with your event or AV team wherever it plays.</p></div>
- <div class="hubs" id="hubgrid"><div class="hub"><p class="lab">Studio · Egypt</p><h3>Cairo &amp; historic venues</h3><p>Palace and villa façades, weddings and car reveals.</p></div><div class="hub"><p class="lab">Available · Saudi Arabia</p><h3>Riyadh &amp; Jeddah</h3><p>Anamorphic LED screens, conference keynotes and festival stage visuals.</p></div><div class="hub"><p class="lab">Available · UAE</p><h3>Dubai &amp; Abu Dhabi</h3><p>Private gala transformations, media façades and immersive activations.</p></div><div class="hub"><p class="lab">On request · Worldwide</p><h3>International</h3><p>Designed remotely, with travel when the project needs it.</p></div></div></div></section>
+<section class="about g" id="about"><div class="w">
+ <div class="cols"><h2>We turn architecture into emotion.</h2>
+ <div class="sub"><p>Z99 is a creative studio in Cairo, founded by art director Eslam Elbably. We come up with the idea, build it in 3D and make every visual ourselves, so what you approve is what your guests see.</p></div></div>
+ <div class="stats">
+  <div><b class="gt">6</b><span>years in 3D</span></div>
+  <div><b class="gt">21</b><span>projects and concepts on this site</span></div>
+  <div><b class="gt">2</b><span>languages, Arabic and English</span></div>
+ </div></div></section>
+
+<section class="g" id="where"><div class="w">
+ <h2>From Cairo to the Gulf</h2>
+ <div class="hubs" id="hubgrid"><div class="hub"><h3>Egypt</h3><p>Our studio is in Cairo. Palaces, villas, hotels and event venues.</p></div><div class="hub"><h3>Saudi Arabia</h3><p>Riyadh and Jeddah: weddings, conferences and festival stages.</p></div><div class="hub"><h3>UAE</h3><p>Dubai and Abu Dhabi: private nights, façades and brand launches.</p></div><div class="hub"><h3>Anywhere else</h3><p>We design it here and work with your event team where it plays.</p></div></div></div></section>
 
 <section class="g" id="faq"><div class="w qa"><div><h2>Good to know</h2><ul class="sl"><li><a href="/wedding-projection-mapping-egypt">Wedding projection mapping</a></li><li><a href="/bridal-entrance-visuals">Bridal entrance visuals</a></li><li><a href="/led-screen-content">LED screen content</a></li><li><a href="/projection-mapping-saudi-uae">Saudi Arabia and the UAE</a></li></ul></div><div><details><summary>What does Z99 Creative Studio do?</summary><p>We design what plays on walls and screens at weddings and events: projection mapping, bridal and groom entrance visuals, LED screen content, and product and car reveals.</p></details><details><summary>Where is Z99 Creative Studio based?</summary><p>In Cairo, Egypt. We work across Egypt and on projects in Saudi Arabia, the UAE and the rest of the Gulf.</p></details><details><summary>How do I get a quote?</summary><p>Send the venue, the date and the type of event on WhatsApp at 01206049448. We reply with an idea and a quote.</p></details></div></div></section>
 
 <section class="cta g" id="contact"><div class="w">
- <p class="lab">Connect with Z99</p>
- <h2 style="margin-top:18px">Make imagination <span class="gt">happen.</span></h2>
- <p class="sub">Tell us about your wedding, concert, festival or brand event. We work across Egypt and the Gulf, and take projects worldwide.</p>
+ <h2>Make imagination <span class="gt">happen.</span></h2>
+ <p class="sub">Send us the venue, the date and a photo of the place. We come back with an idea and a quote.</p>
  <div class="contacts">
   <div><p class="lab">Call</p><p>01000496922<br>01206049448</p></div>
   <div><p class="lab">Email</p><p><a href="mailto:z99creativestudio@gmail.com">z99creativestudio@gmail.com</a></p></div>
@@ -303,6 +301,6 @@ footer small{color:var(--mist);font-size:13px}
  <div class="row"><a class="btn b1" href="https://wa.me/201206049448">Message us on WhatsApp</a></div></div></section>
 <footer class="g"><div class="w"><span class="sign">MAKE IMAGINATION <b>HAPPEN</b></span><small>© 2026 Z99 Creative Studio · Cairo</small></div></footer>
 
-<script src="home.js?v=16"></script>
+<script src="home.js?v=17"></script>
 </body>
 </html>
