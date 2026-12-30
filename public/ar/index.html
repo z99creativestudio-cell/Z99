@@ -23,22 +23,290 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/service.css?v=1">
 <script defer src="/_vercel/insights/script.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://www.z99creativestudio.com/#studio", "name": "Z99 Creative Studio", "alternateName": ["Z99", "زد 99 كرييتيف ستوديو"], "url": "https://www.z99creativestudio.com/", "logo": "https://www.z99creativestudio.com/assets/apple-touch-icon.png", "image": "https://www.z99creativestudio.com/assets/z99-og-preview.jpg", "description": "Creative studio in Cairo, Egypt. Projection mapping, bridal entrance visuals, LED screen content and reveal shows for weddings and events in Egypt and the Gulf.", "telephone": ["+201206049448", "+201000496922"], "email": "z99creativestudio@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG"}, "areaServed": [{"@type": "Country", "name": "Egypt"}, {"@type": "Country", "name": "Saudi Arabia"}, {"@type": "Country", "name": "United Arab Emirates"}, {"@type": "Country", "name": "Kuwait"}, {"@type": "Country", "name": "Qatar"}, {"@type": "Country", "name": "Bahrain"}, {"@type": "Country", "name": "Oman"}], "knowsLanguage": ["ar", "en"], "founder": {"@type": "Person", "@id": "https://www.z99creativestudio.com/#founder", "name": "Eslam Elbably", "alternateName": "إسلام البابلي", "jobTitle": "Founder & Art Director", "sameAs": ["https://www.behance.net/eslamelbablyy"]}, "sameAs": ["https://www.instagram.com/z99creativestudio/"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wedding projection mapping", "url": "https://www.z99creativestudio.com/wedding-projection-mapping-egypt"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bridal entrance visuals", "url": "https://www.z99creativestudio.com/bridal-entrance-visuals"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "LED screen content", "url": "https://www.z99creativestudio.com/led-screen-content"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Saudi Arabia and the UAE", "url": "https://www.z99creativestudio.com/projection-mapping-saudi-uae"}}]}}, {"@type": "WebSite", "@id": "https://www.z99creativestudio.com/#website", "url": "https://www.z99creativestudio.com/", "name": "Z99 Creative Studio", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://www.z99creativestudio.com/#studio"}}, {"@type": "FAQPage", "@id": "https://www.z99creativestudio.com/ar#faq", "mainEntity": [{"@type": "Question", "name": "Z99 Creative Studio بيعمل إيه؟", "acceptedAnswer": {"@type": "Answer", "text": "بنصمم المحتوى اللي بيشتغل على الحيطان والشاشات في المناسبات: بروجكشن مابينج، دخلة العروسة والعريس، محتوى شاشات LED، وكشف المنتجات."}}, {"@type": "Question", "name": "الاستوديو فين؟", "acceptedAnswer": {"@type": "Answer", "text": "في القاهرة، وبنشتغل في كل مصر والسعودية والإمارات وباقي الخليج."}}, {"@type": "Question", "name": "أبدأ معاكم إزاي؟", "acceptedAnswer": {"@type": "Answer", "text": "ابعت على واتساب المكان والتاريخ ونوع المناسبة، وهنرد عليك بفكرة وعرض سعر."}}]}]}</script>
   <link rel="stylesheet" href="/nav.css?v=1">
   <script defer src="/nav.js?v=1"></script>
+<style>
+/* Z99 homepage redesign (Dec 2026). VOICE occasion, hushed: the Z99 carousel theme ("wow, without noise") on the site's own content
+   IDEA a dark venue before the show; light lands on surfaces, the words sit quietly underneath
+   PICTURE the colour-blend Z99 logo on black, then the studio's real shows as cinematic panels
+   COLOUR night #08070F, ivory #F3EEE6, mist #A9A3B5, ember #FF8E72, violet #9B3DD6, signal #5A3FD9
+   TYPE Sora 600 headlines, Sora 300 text, wide-tracked ember labels
+   LAYOUT laptop: centred hero, then left-aligned sections on a 1240 grid; phone: one column in the same order */
+:root{color-scheme:dark;--night:#08070F;--ivory:#F3EEE6;--mist:#BDB7C9;--ember:#8FA8FF;--violet:#9B3DD6;--signal:#5A3FD9;--line:rgba(243,238,230,.13);--grad:linear-gradient(90deg,#FFB27F,#FF8E72 25%,#E5487F 50%,#9B3DD6 75%,#5A3FD9);--gradt:linear-gradient(90deg,#D4DEFF,#9DB1FF 38%,#7F86F7 70%,#A585FF);--gradb:linear-gradient(90deg,#8FA8FF,#5F73F4 35%,#4447D6 70%,#6A3FE0)}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+html{overflow-x:clip;scroll-behavior:smooth}
+html{background:#03030d}
+body{background:transparent;color:var(--ivory);font:300 17px/1.65 Sora,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.w{max-width:1240px;margin-inline:auto}
+.lab{font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--ember)}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,60px);margin-top:16px}
+.gt{background:var(--gradt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mist);font-size:clamp(16px,1.4vw,19px);max-width:38em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;font:400 15px Sora;transition:transform .25s,border-color .25s,background .25s}
+.b1{background:var(--gradb);color:#fff}.b1:hover{transform:translateY(-2px)}
+.b2{border:1px solid rgba(243,238,230,.4)}.b2:hover{border-color:var(--ivory);background:rgba(243,238,230,.06)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+section{padding-block:clamp(80px,10vw,140px) 0}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;padding-block:14px;background:linear-gradient(rgba(8,7,15,.88),rgba(8,7,15,.6));backdrop-filter:blur(12px)}
+nav .w{display:flex;align-items:center;justify-content:space-between;gap:20px}
+nav .brand{display:flex;align-items:center;gap:12px}
+nav .brand img{height:34px;width:auto;filter:brightness(0) invert(1) drop-shadow(0 2px 5px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(90,120,255,.35))}
+nav .brand span{font-size:10px;letter-spacing:.3em;color:var(--mist);line-height:1.3}
+nav ul{display:flex;gap:30px;list-style:none;padding:0;font-size:14px;color:var(--mist)}
+nav ul a:hover{color:var(--ivory)}
+nav .btn{min-height:42px;padding:0 20px;font-size:14px}
+
+.hero{text-align:center;padding-block:10px 40px}
+.stage{width:min(420px,62%);margin:clamp(48px,7vw,96px) auto clamp(40px,5vw,64px)}
+.stage img{width:100%;height:auto;filter:brightness(0) invert(1) drop-shadow(0 14px 22px rgba(0,0,8,.75)) drop-shadow(0 0 46px rgba(90,120,255,.45))}
+.hero .lab{margin-top:0}
+.hero h1{font-size:clamp(30px,4.4vw,58px);margin-top:18px}
+.hero h1 b{display:block;font-weight:600}
+.hero .sub{margin:18px auto 0}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+
+.about .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:end}
+.about .cols p+p{margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:60px;border-top:1px solid var(--line)}
+.stats div{padding:26px 24px 0 0}
+.stats div+div{border-left:1px solid var(--line);padding-left:24px}
+.stats b{display:block;font-weight:600;font-size:clamp(36px,4vw,54px);line-height:1}
+.stats span{display:block;margin-top:10px;font-weight:400;font-size:15px}
+.stats small{display:block;color:var(--mist);font-size:14px;margin-top:4px;line-height:1.5}
+
+.cine{position:relative;min-height:clamp(520px,78vh,820px);display:flex;align-items:flex-end;overflow:hidden;margin-top:clamp(80px,10vw,140px)}
+.cine>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cine:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--night),rgba(8,7,15,0) 18%,rgba(8,7,15,.2) 42%,rgba(8,7,15,.9) 70%,var(--night))}
+.cine .txt{position:relative;z-index:2;width:100%;padding-block:0 70px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.cine .sub{margin-top:14px;color:#cfc8d8}
+.play{width:86px;height:86px;border-radius:50%;background:var(--gradb);display:grid;place-items:center;font-size:24px;padding-left:4px;flex:none;transition:transform .3s}
+.play:hover{transform:scale(1.08)}
+
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.swipe{font-size:12px;letter-spacing:.32em;color:var(--mist);white-space:nowrap}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(280px,32vw,430px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:36px 8px;scrollbar-width:thin;scrollbar-color:var(--violet) transparent}
+.card{scroll-snap-align:start;position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover img{transform:scale(1.05)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,7,15,.94))}
+.card div{position:relative;z-index:2;padding:26px}
+.card .lab{font-size:11px}
+.card h3{font-size:24px;margin-top:10px}
+.card p{color:#cfc8d8;font-size:15px;margin-top:8px;line-height:1.55}
+
+.paint .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:28px}
+.disc{list-style:none;padding:0;margin-top:46px;border-top:1px solid var(--line)}
+.disc li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 300px;gap:clamp(20px,3vw,48px);align-items:center;padding-block:30px;border-bottom:1px solid var(--line)}
+.disc h3{font-size:clamp(28px,3.2vw,44px)}
+.disc p{color:var(--mist);font-size:16px}
+.disc img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;filter:saturate(.9) brightness(.85);transition:filter .4s}
+.disc li:hover img{filter:none}
+
+.story{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:46px}
+.screen{position:sticky;top:110px;align-self:start;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#05040a}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s,transform 1.2s}
+.screen img.on{opacity:1;transform:none}
+.screen .cap{position:absolute;left:18px;bottom:16px;z-index:2;font-size:13px;background:rgba(8,7,15,.7);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.steps{list-style:none;padding:0 0 0 30px;position:relative}
+.steps:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.steps .bar{position:absolute;left:5px;top:8px;width:2px;height:0;background:var(--grad);background:linear-gradient(#8FA8FF,#5F73F4,#6A3FE0);transition:height .5s}
+.step{position:relative;min-height:46vh;padding-block:6px 40px;cursor:pointer;opacity:.45;transition:opacity .4s}
+.step.on{opacity:1}
+.step:before{content:"";position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--night);border:2px solid var(--mist);transition:background .4s,border-color .4s}
+.step.on:before{background:var(--ember);border-color:var(--ember);box-shadow:0 0 16px rgba(143,168,255,.7)}
+.step .lab{display:block;font-size:11px}
+.step h3{font-size:clamp(24px,2.4vw,32px);margin-top:10px}
+.step p{color:var(--mist);font-size:16px;margin-top:10px;max-width:28em}
+.step img{display:none}
+.card{transform-style:preserve-3d;transition:transform .35s}
+.card .glare{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,142,114,.28),rgba(155,61,214,.16) 40%,transparent 70%);mix-blend-mode:screen}
+.card:hover .glare{opacity:1}
+.tip{margin-top:26px;font-size:13px;color:var(--mist);opacity:.8}
+@media(hover:none){.tip{display:none}}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 45% 20% at 50% 104%,rgba(90,120,255,.20) 0%,rgba(60,70,200,.10) 40%,rgba(20,30,120,0) 100%),radial-gradient(ellipse 70% 60% at 50% 70%,#0e1650 0%,#0a1040 35%,#070a2a 62%,#04061b 85%,#03030d 100%)}
+#web{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:-1;display:block}
+#spl{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:-1;display:block}
+a,button,.step{cursor:pointer}
+
+.hubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:46px;border-top:1px solid var(--line)}
+.hub{padding:26px 22px 0 0}
+.hub+.hub{border-left:1px solid var(--line);padding-left:22px}
+.hub .lab{font-size:11px}
+.hub h3{font-size:22px;margin-top:12px}
+.hub p{color:var(--mist);font-size:15px;margin-top:10px}
+
+.cta{text-align:center;padding-block:clamp(110px,14vw,170px) 110px}
+.cta h2{font-size:clamp(42px,7vw,100px)}
+.cta .sub{margin:20px auto 0}
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:900px;margin:46px auto 0;border-top:1px solid var(--line);text-align:left}
+.contacts div{padding:22px 20px 0 0}
+.contacts div+div{border-left:1px solid var(--line);padding-left:20px}
+.contacts .lab{font-size:11px}
+.contacts p{margin-top:10px;font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+.cta .row{margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));background:var(--night)}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .sign{font-size:12px;letter-spacing:.32em;color:var(--mist)}
+footer .sign b{color:var(--ember);font-weight:400}
+footer small{color:var(--mist);font-size:13px}
+@media(max-width:960px){.disc li{grid-template-columns:minmax(0,1fr) 220px}.disc li p{grid-column:1/-1;grid-row:2}.story{grid-template-columns:1fr}.screen{display:none}.step{min-height:0;padding-bottom:44px}.step img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:18px}.hubs{grid-template-columns:repeat(2,minmax(0,1fr))}.hub:nth-child(3){border-left:0;padding-left:0}.hub:nth-child(n+3){margin-top:26px;border-top:1px solid var(--line)}}
+@media(max-width:720px){nav ul{display:none}.about .cols,.paint .head{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0;padding-left:0}.stats div:nth-child(n+3){margin-top:22px;border-top:1px solid var(--line)}.disc li{grid-template-columns:1fr}.disc li p{grid-row:auto}.hubs{grid-template-columns:1fr}.hub,.hub+.hub{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:0}.hubs{border-top:0}.contacts{grid-template-columns:1fr}.contacts div+div{border-left:0;padding-left:0}.contacts div{border-bottom:1px solid var(--line);padding-bottom:18px}.hero .lab{margin-top:-20px}.cine{min-height:480px}}
+@media(max-width:600px){.hint{top:14px;bottom:auto;left:14px}}
+
+.hall{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,70px);align-items:center;margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}
+.hall.rev .hv{order:2}
+.hv{position:relative;justify-self:center;width:min(100%,420px);aspect-ratio:9/16;max-height:80vh;border-radius:20px;overflow:hidden;background:#05040a;border:1px solid var(--line);box-shadow:0 40px 80px rgba(4,3,10,.6)}
+.hv video{width:100%;height:100%;object-fit:cover;display:block}
+.hall h3{font-size:clamp(30px,3.4vw,46px);margin-top:12px}
+.hall .desc{color:var(--mist);margin-top:14px;max-width:34em}
+.vlab{margin-top:30px;font-size:11px}
+.clips{display:grid;gap:12px;margin-top:14px}
+.clips.tall{grid-template-columns:repeat(4,minmax(0,1fr))}
+.clips.tall .tile{aspect-ratio:3/4}
+.clips.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+.clips.wide .tile{aspect-ratio:2/1}
+.clips.angles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.clips.angles .tile{aspect-ratio:4/3}
+.tile{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#05040a;cursor:pointer;color:var(--ivory);font:400 12px Sora;transition:border-color .25s,transform .25s}
+.tile:hover{border-color:rgba(255,142,114,.7);transform:translateY(-2px)}
+.tile video{width:100%;height:100%;object-fit:cover;display:block}
+.tile span{position:absolute;left:8px;bottom:8px;background:rgba(8,7,15,.72);border-radius:999px;padding:4px 10px}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(4,3,10,.92);display:grid;place-items:center;padding:max(5vw,16px)}
+.lb video{max-width:100%;max-height:84vh;border-radius:16px;background:#000}
+.lbx{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:rgba(8,7,15,.8);color:var(--ivory);font:400 14px Sora;cursor:pointer}
+.disc h3 a:hover{opacity:.85}
+.top .btn{margin-left:auto}
+@media(max-width:860px){.hall{grid-template-columns:1fr}.hall.rev .hv{order:0}.hv{width:min(100%,360px)}.clips.tall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.nr{display:flex;align-items:center;gap:12px}.ln{font:400 14px/1 Alexandria,"Segoe UI",Tahoma,sans-serif;border:1px solid var(--line);border-radius:999px;padding:12px 16px;white-space:nowrap}
+.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(30px,6vw,90px)}.qa .sl{list-style:none;padding:0;margin-top:26px;display:grid;gap:12px}.qa .sl a{border-bottom:1px solid var(--line);padding-bottom:3px}.qa .sl a:hover{color:var(--ember)}.qa details{border-bottom:1px solid var(--line);padding-block:20px}.qa summary{cursor:pointer;font-weight:600;font-size:18px}.qa details p{color:var(--mist);margin-top:12px}@media(max-width:720px){.qa{grid-template-columns:1fr}}
+/* home v2 */
+section{scroll-margin-top:20px}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);margin-top:44px}
+.dv{position:relative;display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#05040a}
+.dv video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.dv:hover video{transform:scale(1.03)}
+.dv:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(5,5,18,.9))}
+.dt{position:absolute;z-index:1;left:clamp(18px,2.4vw,34px);right:clamp(18px,2.4vw,34px);bottom:clamp(18px,2.4vw,32px)}
+.dt strong{display:block;font-weight:600;font-size:clamp(34px,4.4vw,64px);letter-spacing:-.03em;line-height:1.05}
+.dt em{display:block;font-style:normal;color:#dcd6e4;font-size:clamp(15px,1.25vw,18px);line-height:1.5;margin-top:10px;max-width:26em}
+.dl{list-style:none;padding:0;margin-top:14px}
+.dl li+li{border-top:1px solid var(--line)}
+.dl a{display:flex;align-items:center;gap:18px;padding-block:14px}
+.dl img{width:92px;height:64px;object-fit:cover;border-radius:10px;flex:none;transition:transform .3s}
+.dl a:hover img{transform:scale(1.05)}
+.dl span{color:var(--mist);font-size:15px;line-height:1.45}
+.dl b{display:block;font-weight:600;font-size:18px;color:var(--ivory)}
+.more{display:inline-block;margin-top:10px;padding-block:10px;color:var(--ember);font-weight:400;border-bottom:1px solid currentColor;line-height:1.2}
+.fl{font:400 13px Alexandria,Sora,sans-serif;color:var(--mist);margin-inline-start:auto}.fl:hover{color:var(--ivory)}
+.head2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(24px,5vw,80px);align-items:end}
+.head2 h2{margin-top:0}
+.house{position:relative;margin-top:36px;border-radius:20px;overflow:hidden;background:#04060f;aspect-ratio:1600/810;touch-action:pan-y;cursor:crosshair}
+.house>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.house video{opacity:0;transition:opacity .5s;pointer-events:none}.house.open video{opacity:1}
+.hbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;color:var(--mist);font-variant-numeric:tabular-nums}
+.hb{display:flex;gap:10px}.hbar button{border:0;color:inherit;font-family:Sora}.hbar .b2{border:1px solid rgba(243,238,230,.4);background:none;color:var(--ivory)}.hbar .b1{color:#fff}
+.svc{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.svc a{position:relative;display:block;aspect-ratio:9/15;border-radius:18px;overflow:hidden;background:#05040a}
+.svc img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.svc a:hover img{transform:scale(1.04)}
+.svc a:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(5,5,18,.94) 88%)}
+.svc a>span{position:absolute;z-index:1;left:20px;right:20px;bottom:22px}
+.svc h3{font-size:clamp(20px,1.9vw,27px)}.svc p{color:#cfc8d8;font-size:15px;line-height:1.5;margin-top:8px}
+.cinew{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.screen{aspect-ratio:4/3;border:0}
+.shot{position:absolute;inset:0;opacity:0;transition:opacity .6s}.shot.on{opacity:1}
+.screen .shot :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transform:none;display:block}
+.steps:before{display:none}.steps{padding-left:0}.step:before{display:none!important}
+.step{min-height:0;padding:22px 0;border-top:1px solid var(--line)}.step:first-child{border-top:0;padding-top:0}
+.step h3{display:flex;gap:18px;margin-top:0;align-items:baseline}.step h3 span{color:var(--ember);min-width:1em}
+.step p{margin-left:calc(1em + 26px);margin-top:8px}
+.step{opacity:.55}.sm{display:none}
+.about .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:960px){.story{grid-template-columns:1fr}.screen{display:none}.step{opacity:1;padding:0 0 40px;border:0}.sm{display:block;margin-bottom:16px}.sm :is(img,video){display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:0}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.doors,.head2{grid-template-columns:1fr}.doors{gap:56px}.svc{gap:10px}.svc a{aspect-ratio:9/16}.svc a>span{left:14px;right:14px;bottom:16px}.svc p{font-size:13px}.house{border-radius:12px;margin-inline:-8px}.about .stats{grid-template-columns:1fr}.about .stats div,.about .stats div:nth-child(n){border:0;border-top:1px solid var(--line);padding:18px 0;margin:0;display:flex;align-items:baseline;gap:18px}.about .stats b{min-width:1.6em}.about .stats span{margin:0}.hbar .btn{padding-inline:18px;min-height:46px}}
+
+/* Arabic */
+body{font-family:Alexandria,Sora,system-ui,sans-serif;line-height:1.85}
+h1,h2,h3,.dt strong{letter-spacing:0!important;line-height:1.35!important}
+.btn,.hbar button{font-family:Alexandria,Sora,sans-serif}
+.lab{letter-spacing:0;text-transform:none;font-size:14px}
+.top .btn{margin-left:0;margin-right:auto}
+.stats div+div,.hub+.hub,.contacts div+div{border-left:0;padding-left:0;border-right:1px solid var(--line);padding-right:22px}
+.stats div,.hub,.contacts div{padding-right:0;padding-left:20px}.stats div+div,.hub+.hub,.contacts div+div{padding-right:22px}
+.contacts{text-align:right}.steps{padding:0}.step p{margin-left:0;margin-right:calc(1em + 26px)}
+.play{padding-left:0;padding-right:0}
+@media(max-width:720px){.stats div+div,.hub+.hub,.contacts div+div{border-right:0!important;padding-right:0!important}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">انتقل للمحتوى</a>
-<!--nav--><header class="zn"><div class="zn-w"><a class="zn-b" href="/ar" aria-label="Z99 Creative Studio"><img src="/assets/brand/z99-logo-blend-small.webp?v=20" alt="Z99" width="82" height="34"><span>CREATIVE<br>STUDIO</span></a><div class="zn-m" id="znMenu" role="navigation" aria-label="القائمة"><a href="/projects">المشاريع</a><a href="/luxury-weddings">الأفراح</a><a href="/projects#events">الإيفنتات</a><a href="/ar#services">خدماتنا</a></div><div class="zn-r"><a class="zn-l" href="/" lang="en">English</a><a class="zn-c" href="#contact">كلّمنا</a><button class="zn-t" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="znMenu"><i></i><i></i></button></div></div></header><!--/nav-->
-<main id="main">
-<header class="hero g tall"><div class="w"><div class="ht"><h1>كل حيطة وراها حكاية، وإحنا بنحكيها بالنور.</h1><p class="sub">Z99 Creative Studio استوديو في القاهرة أسسه إسلام البابلي، بيصمم عروض بروجكشن مابينج ودخلات العروسة ومحتوى شاشات LED للأفراح والإيفنتات وإطلاق المنتجات في مصر والخليج.</p><div class="row"><a class="btn b1" href="https://wa.me/201206049448?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Z99%D8%8C%20%D8%A8%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%3A%20%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9">كلمنا على واتساب</a><a class="btn b2" href="https://www.youtube.com/watch?v=6-HUUaqAr_Q">شوف الشوريل</a></div></div><figure><video poster="/assets/projects/halls/jazz-render.jpg" src="/assets/projects/halls/jazz-render.mp4" autoplay muted loop playsinline aria-label="لاونج الجاز الأحمر"></video></figure></div></header>
-<section class="g" id="services"><div class="w two"><h2>خدماتنا</h2><ul class="list"><li><a href="/ar/wedding-projection-mapping-egypt"><h3>بروجكشن مابينج للأفراح</h3><p>بروجكشن مابينج للأفراح في القاهرة وكل مصر: واجهات فيلات وقصور، حيطان وسقف القاعة، وعروض كاملة من تصميم Z99 Creative Studio.</p></a></li><li><a href="/ar/bridal-entrance-visuals"><h3>دخلة العروسة على الشاشات</h3><p>عروض دخلة العروسة والعريس على شاشات LED والبروجكشن: فيلم قصير معمول للعروسين بيشتغل قبل ما يدخلوا. تصميم Z99 في القاهرة.</p></a></li><li><a href="/ar/led-screen-content"><h3>محتوى شاشات LED</h3><p>محتوى شاشات LED مخصوص للإيفنتات والمؤتمرات وإطلاق المنتجات والحفلات والأفراح: 3D بارز وافتتاحيات ولوبات بمقاس شاشتك. القاهرة، مصر.</p></a></li><li><a href="/ar/projection-mapping-saudi-uae"><h3>السعودية والإمارات</h3><p>بروجكشن مابينج ومحتوى شاشات للأفراح والفعاليات في الرياض وجدة ودبي وأبوظبي والخليج، من تصميم Z99 Creative Studio في القاهرة.</p></a></li></ul></div></section>
-<section class="g"><div class="w"><h2>أفكار من الاستوديو</h2><p class="sub">تصورات لأماكن ومسارح، تصميم ورندر Z99.</p><div class="gal"><a href="/projects/project-sunburst"><img src="/assets/projects/halls/sunburst-suns.jpg" alt="واجهة الشموس" loading="lazy"><span>واجهة الشموس</span></a><a href="/projects/project-wedding-3"><img src="/assets/projects/wedding-3/s-1.webp" alt="أوركسترا القطط" loading="lazy"><span>أوركسترا القطط</span></a><a href="/projects/project-concert-1"><img src="/assets/projects/concert-1/s-1.webp" alt="عرض العين في الاستاد" loading="lazy"><span>عرض العين في الاستاد</span></a></div></div></section>
-<section class="g"><div class="w two"><h2>أسئلة بتتسأل كتير</h2><div class="faq"><details open><summary><h3>Z99 Creative Studio بيعمل إيه؟</h3></summary><p>بنصمم المحتوى اللي بيشتغل على الحيطان والشاشات في المناسبات: بروجكشن مابينج، دخلة العروسة والعريس، محتوى شاشات LED، وكشف المنتجات.</p></details><details><summary><h3>الاستوديو فين؟</h3></summary><p>في القاهرة، وبنشتغل في كل مصر والسعودية والإمارات وباقي الخليج.</p></details><details><summary><h3>أبدأ معاكم إزاي؟</h3></summary><p>ابعت على واتساب المكان والتاريخ ونوع المناسبة، وهنرد عليك بفكرة وعرض سعر.</p></details></div></div></section>
-<section class="cta g" id="contact"><div class="w"><h2>احكيلنا عن مناسبتك.</h2><p class="sub">ابعت المكان والتاريخ، ونرد عليك بفكرة وعرض سعر.</p><div class="row"><a class="btn b1" href="https://wa.me/201206049448?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20Z99%D8%8C%20%D8%A8%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%3A%20%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9">كلمنا على واتساب</a></div><p class="tel"><a href="tel:+201206049448" dir="ltr">01206049448</a><a href="tel:+201000496922" dir="ltr">01000496922</a><a href="mailto:z99creativestudio@gmail.com" dir="ltr">z99creativestudio@gmail.com</a></p></div></section>
-</main>
-<footer class="g"><div class="w"><span>Z99 Creative Studio</span><span>استوديو في القاهرة، مصر</span></div></footer>
+<canvas id="web" aria-hidden="true"></canvas><canvas id="spl" aria-hidden="true"></canvas>
+<!--nav--><header class="zn"><div class="zn-w"><a class="zn-b" href="/ar" aria-label="Z99 Creative Studio"><img src="/assets/brand/z99-logo-blend-small.webp?v=20" alt="Z99" width="82" height="34"><span>CREATIVE<br>STUDIO</span></a><div class="zn-m" id="znMenu" role="navigation" aria-label="القائمة"><a href="/projects">المشاريع</a><a href="/luxury-weddings">الأفراح</a><a href="/projects#events">الإيفنتات</a><a href="/ar#services">خدماتنا</a><a href="/ar#process">بنشتغل إزاي</a><a href="/ar#about">عن الاستوديو</a></div><div class="zn-r"><a class="zn-l" href="/" lang="en">English</a><a class="zn-c" href="#contact">كلّمنا</a><button class="zn-t" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="znMenu"><i></i><i></i></button></div></div></header><!--/nav-->
+
+<header class="hero g" id="top">
+ <div class="stage" id="stage"><img src="/assets/brand/z99-logo-blend.webp?v=20" alt="Z99 logo" width="1400" height="579"></div>
+ <h1>كل حيطة وراها حكاية، <b class="gt">وإحنا بنحكيها بالنور.</b></h1>
+ <p class="sub">بنصمم بروجكشن مابينج ومحتوى شاشات وعروض 3D كاملة للأفراح والإيفنتات في مصر والخليج.</p>
+ <div class="row"><a class="btn b1" href="#work">شوف الشغل</a><a class="btn b2" href="https://www.youtube.com/watch?v=6-HUUaqAr_Q">شوف الشوريل</a></div>
+</header>
+
+<section class="g" id="work"><div class="w">
+ <div class="top"><h2>عندك فرح ولا إيفنت؟</h2><a class="btn b2" href="/projects">كل المشاريع</a></div>
+ <div class="doors"><article class="door"><a class="dv" href="/luxury-weddings"><video data-src="/assets/projects/halls/sunburst-render.mp4" poster="/assets/projects/halls/sunburst-render.jpg" muted loop playsinline preload="none" aria-label="Sunburst, projection mapping on a palace for a wedding"></video><span class="dt"><strong>أفراح</strong><em>دخلات وواجهات وقاعات كاملة بتحكي حكايتكم.</em></span></a><ul class="dl"><li><a href="/projects/project-sunburst"><img src="/assets/projects/films/sun-r2.webp" alt="" loading="lazy"><span><b>Sunburst</b>قصر على البحر بأربع أشكال مختلفة</span></a></li><li><a href="/projects/project-red-jazz"><img src="/assets/projects/films/jazz-show.jpg" alt="" loading="lazy"><span><b>Red Jazz</b>قاعة كل قوس فيها نادي جاز</span></a></li><li><a href="/projects/project-two-walls"><img src="/assets/projects/films/walls-film.jpg" alt="" loading="lazy"><span><b>Two Walls</b>قصة حب في ركن أوضة</span></a></li></ul><a class="more" href="/luxury-weddings">كل الأفراح</a></article><article class="door"><a class="dv" href="/projects#events"><video data-src="/assets/projects/films/building-show.mp4" poster="/assets/projects/films/building-show.jpg" muted loop playsinline preload="none" aria-label="The Building, a real estate launch show"></video><span class="dt"><strong>إيفنتات</strong><em>إطلاق مشاريع ومنتجات وعروض لايف، مبنية حوالين الحاجة اللي عايز الناس تفتكرها.</em></span></a><ul class="dl"><li><a href="/projects/project-the-building"><img src="/assets/projects/films/building-2.jpg" alt="" loading="lazy"><span><b>The Building</b>عرض إطلاق، المبنى نفسه فيه هو الشاشة</span></a></li><li><a href="/projects/project-the-can"><img src="/assets/projects/films/can-show.jpg" alt="" loading="lazy"><span><b>The Can</b>كانز طولها 8 متر. فكرة غير رسمية لبيبسي</span></a></li><li><a href="/projects/project-room-tricks"><img src="/assets/projects/films/room-3-film.jpg" alt="" loading="lazy"><span><b>Room Tricks</b>تلات حكايات مابينج على حيطة أوضة نوم</span></a></li></ul><a class="more" href="/projects#events">كل الإيفنتات</a></article></div>
+</div></section>
+
+<section class="g" id="light"><div class="w">
+ <div class="head2"><h2>نوّر الشبابيك.</h2><p class="sub">دي واجهة مشروع The Building قبل العرض. عدّي بالماوس أو بصباعك على الشبابيك وشوف مين ساكن جوه. لما تنوّرها كلها، المبنى هيفتح.</p></div>
+ <div class="house" id="house"><img src="/assets/home/house-lines.webp" alt="Building façade drawn in blue lines, with dark windows" width="1600" height="810" loading="lazy"><canvas id="hc" aria-hidden="true"></canvas><video id="hv" src="/assets/projects/films/building-4.mp4" muted playsinline preload="none" aria-label="The façade opens and shows the city behind it"></video></div>
+ <div class="hbar"><span id="hn" aria-live="polite">0 من 40 شباك</span><span class="hb"><button class="btn b2" id="hoff" type="button">اطفي النور</button><button class="btn b1" id="hall" type="button">نوّرهم كلهم</button></span></div>
+</div></section>
+
+<section class="g" id="services"><div class="w">
+ <h2>خدماتنا</h2>
+ <ul class="svc"><li><a href="/luxury-weddings"><img src="/assets/home/svc-weddings.webp" alt="" loading="lazy" width="760" height="1351"><span><h3>أفراح</h3><p>دخلة العروسين، مابينج على الواجهات، وشاشات وسقف لليلة كلها.</p></span></a></li><li><a href="/projects#events"><img src="/assets/home/svc-events.webp" alt="" loading="lazy" width="760" height="1351"><span><h3>إيفنتات</h3><p>افتتاحات وإطلاقات وحفلات كبيرة، من الفكرة لحد الملفات على السيرفر.</p></span></a></li><li><a href="/stadium-concerts"><img src="/assets/home/svc-concerts.webp" alt="" loading="lazy" width="760" height="1351"><span><h3>حفلات</h3><p>شاشات مسرح وفيجوالز بتتحرك مع المزيكا.</p></span></a></li><li><a href="/brand-activations"><img src="/assets/home/svc-brands.webp" alt="" loading="lazy" width="760" height="1351"><span><h3>براند أكتيفيشن</h3><p>كشف منتجات، والمنتج نفسه هو العرض.</p></span></a></li></ul></div></section>
+
+<div class="cine" id="showreel"><img src="/assets/showreel-thumbnail.webp" alt="Frame from the Z99 showreel" loading="lazy">
+ <div class="txt g"><div class="w cinew"><div><h2>الشوريل</h2><p class="sub">شغلنا في فيديو واحد.</p></div><a class="play" href="https://www.youtube.com/watch?v=6-HUUaqAr_Q" aria-label="Play the showreel on YouTube">▶</a></div></div></div>
+
+<section class="g" id="process"><div class="w">
+ <h2>بنشتغل إزاي</h2>
+ <p class="sub" style="margin-top:16px">ست خطوات، من مشاريعنا إحنا.</p>
+ <div class="story"><div class="screen" id="screen"><div class="shot"><img src="/assets/home/step-idea.webp" alt="Character sketches and storyboard for Room Tricks" loading="lazy"></div><div class="shot"><video data-src="/assets/home/step-measure.mp4" poster="/assets/home/step-measure.jpg" muted loop playsinline preload="none" aria-label="Z99 test card finding the AC and the picture frames on a wall"></video></div><div class="shot"><video data-src="/assets/projects/films/building-making.mp4" poster="/assets/projects/films/building-making.jpg" muted loop playsinline preload="none" aria-label="The Building being modelled in 3D"></video></div><div class="shot"><video data-src="/assets/projects/films/building-2.mp4" poster="/assets/projects/films/building-2.jpg" muted loop playsinline preload="none" aria-label="The façade breaking apart, visual for The Building"></video></div><div class="shot"><video data-src="/assets/home/step-align.mp4" poster="/assets/home/step-align.jpg" muted loop playsinline preload="none" aria-label="Eslam lining up a projected cube on the corner of a room"></video></div><div class="shot"><video data-src="/assets/projects/films/building-show.mp4" poster="/assets/projects/films/building-show.jpg" muted loop playsinline preload="none" aria-label="The Building show with its audience"></video></div></div><ol class="steps" id="steps"><li class="step" data-i="0" tabindex="0"><div class="sm"><img src="/assets/home/step-idea.webp" alt="Character sketches and storyboard for Room Tricks" loading="lazy"></div><h3><span>1</span>الفكرة</h3><p>بنبدأ من مكانك وحكايتك: اسكتشات ومراجع، وفكرة واحدة تتقال في جملة.</p></li><li class="step" data-i="1" tabindex="0"><div class="sm"><video data-src="/assets/home/step-measure.mp4" poster="/assets/home/step-measure.jpg" muted loop playsinline preload="none" aria-label="Z99 test card finding the AC and the picture frames on a wall"></video></div><h3><span>2</span>قراية السطح</h3><p>بنقيس الحيطة وكل اللي عليها: شبابيك وعمدان، وحتى التكييف.</p></li><li class="step" data-i="2" tabindex="0"><div class="sm"><video data-src="/assets/projects/films/building-making.mp4" poster="/assets/projects/films/building-making.jpg" muted loop playsinline preload="none" aria-label="The Building being modelled in 3D"></video></div><h3><span>3</span>بناء المكان 3D</h3><p>بنبني المكان 3D بمقاسه الحقيقي، فتشوف الليلة قبل ما أي حاجة تتركب.</p></li><li class="step" data-i="3" tabindex="0"><div class="sm"><video data-src="/assets/projects/films/building-2.mp4" poster="/assets/projects/films/building-2.jpg" muted loop playsinline preload="none" aria-label="The façade breaking apart, visual for The Building"></video></div><h3><span>4</span>تصميم الفيجوالز</h3><p>أنيميشن وصوت، معمولين على شكل السطح بالظبط.</p></li><li class="step" data-i="4" tabindex="0"><div class="sm"><video data-src="/assets/home/step-align.mp4" poster="/assets/home/step-align.jpg" muted loop playsinline preload="none" aria-label="Eslam lining up a projected cube on the corner of a room"></video></div><h3><span>5</span>التظبيط في المكان</h3><p>في المكان، بنظبط الصورة بإيدينا لحد ما النور يقعد على الحيطة.</p></li><li class="step" data-i="5" tabindex="0"><div class="sm"><video data-src="/assets/projects/films/building-show.mp4" poster="/assets/projects/films/building-show.jpg" muted loop playsinline preload="none" aria-label="The Building show with its audience"></video></div><h3><span>6</span>العرض</h3><p>النور بيطفي، والحيطة بتبدأ تتحرك.</p></li></ol></div></div></section>
+
+<section class="about g" id="about"><div class="w">
+ <div class="cols"><h2>بنحوّل المباني لإحساس.</h2>
+ <div class="sub"><p>Z99 استوديو في القاهرة أسسه الآرت دايركتور إسلام البابلي. بنطلّع الفكرة ونبنيها 3D ونعمل كل الفيجوالز بنفسنا، فاللي بتوافق عليه هو اللي ضيوفك بيشوفوه.</p></div></div>
+ <div class="stats">
+  <div><b class="gt">6</b><span>سنين في الـ 3D</span></div>
+  <div><b class="gt">21</b><span>مشروع وفكرة على الموقع</span></div>
+  <div><b class="gt">2</b><span>لغة: عربي وإنجليزي</span></div>
+ </div></div></section>
+
+<section class="g" id="where"><div class="w">
+ <h2>من القاهرة للخليج</h2>
+ <div class="hubs" id="hubgrid"><div class="hub"><h3>مصر</h3><p>الاستوديو في القاهرة. قصور وفيلات وفنادق وقاعات.</p></div><div class="hub"><h3>السعودية</h3><p>الرياض وجدة: أفراح ومؤتمرات ومسارح مهرجانات.</p></div><div class="hub"><h3>الإمارات</h3><p>دبي وأبوظبي: ليالي خاصة وواجهات وإطلاق براندات.</p></div><div class="hub"><h3>أي مكان تاني</h3><p>بنصمم هنا، ونشتغل مع فريق الإيفنت بتاعك في مكان العرض.</p></div></div></div></section>
+
+<section class="g" id="faq"><div class="w qa"><div><h2>أسئلة بتتسأل كتير</h2><ul class="sl"><li><a href="/ar/wedding-projection-mapping-egypt">بروجكشن مابينج للأفراح</a></li><li><a href="/ar/bridal-entrance-visuals">دخلة العروسة على الشاشات</a></li><li><a href="/ar/led-screen-content">محتوى شاشات LED</a></li><li><a href="/ar/projection-mapping-saudi-uae">السعودية والإمارات</a></li></ul></div><div><details><summary>Z99 Creative Studio بيعمل إيه؟</summary><p>بنصمم المحتوى اللي بيشتغل على الحيطان والشاشات في المناسبات: بروجكشن مابينج، دخلة العروسة والعريس، محتوى شاشات LED، وكشف المنتجات والعربيات.</p></details><details><summary>الاستوديو فين؟</summary><p>في القاهرة، وبنشتغل في كل مصر والسعودية والإمارات وباقي الخليج.</p></details><details><summary>أعرف السعر إزاي؟</summary><p>ابعت المكان والتاريخ ونوع المناسبة على واتساب 01206049448، ونرد عليك بفكرة وعرض سعر.</p></details></div></div></section>
+
+<section class="cta g" id="contact"><div class="w">
+ <h2>احكيلنا <span class="gt">عن مناسبتك.</span></h2>
+ <p class="sub">ابعت المكان والتاريخ وصورة للمكان، ونرجع لك بفكرة وعرض سعر.</p>
+ <div class="contacts">
+  <div><p class="lab">تليفون</p><p><span dir="ltr">01000496922</span><br><span dir="ltr">01206049448</span></p></div>
+  <div><p class="lab">إيميل</p><p><a href="mailto:z99creativestudio@gmail.com">z99creativestudio@gmail.com</a></p></div>
+  <div><p class="lab">إنستجرام</p><p><span dir="ltr">@z99creativestudio</span><br>www.z99creativestudio.com</p></div>
+ </div>
+ <div class="row"><a class="btn b1" href="https://wa.me/201206049448">كلمنا على واتساب</a></div></div></section>
+<footer class="g"><div class="w"><span class="sign">MAKE IMAGINATION <b>HAPPEN</b></span><a class="fl" href="/" lang="en">English</a><small>© 2026 Z99 Creative Studio، القاهرة</small></div></footer>
+
+<script src="/home.js?v=18"></script>
 </body>
 </html>

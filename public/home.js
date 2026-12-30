@@ -89,8 +89,9 @@ const cx=cv.getContext('2d'),lit=new Image(),U=1400,V=709,X=[0,167,320,473,627,7
 cv.width=1600;cv.height=810;
 const cells=[];for(let r=0;r<5;r++)for(let c=0;c<9;c++){if(r>2&&c>2&&c<6)continue;cells.push({x:X[c],y:Y[r],w:X[c+1]-X[c],h:Y[r+1]-Y[r],on:0,a:0})}
 cells.push({x:460,y:437,w:485,h:272,on:0,a:0});
+const AR=document.documentElement.lang==='ar';
 let run=false,opened=false,touched=false,seen=false,demo=0;
-const txt=()=>{const n=cells.filter(c=>c.on).length;num.textContent=opened?'Everyone is home.':`${n} of ${cells.length} windows`;return n};
+const txt=()=>{const n=cells.filter(c=>c.on).length;num.textContent=AR?(opened?'كله رجع البيت.':`${n} من ${cells.length} شباك`):(opened?'Everyone is home.':`${n} of ${cells.length} windows`);return n};
 function draw(){let busy=false;cx.clearRect(0,0,1600,810);const kx=1600/U,ky=810/V;
  if(lit.naturalWidth)for(const c of cells){const g=c.on?1:0;if(c.a!==g){c.a+=Math.sign(g-c.a)*Math.min(Math.abs(g-c.a),reduce?1:g?.07:.05);busy=true}
   if(c.a>0){const f=c.on&&c.a<1&&!reduce?c.a*(.75+.25*Math.sin(c.a*26)):c.a;cx.globalAlpha=Math.max(0,Math.min(1,f));const x=c.x*kx,y=c.y*ky,w=c.w*kx,h=c.h*ky;cx.drawImage(lit,x,y,w,h,x,y,w,h)}}
@@ -106,7 +107,7 @@ document.getElementById('hoff').addEventListener('click',()=>{touched=true;off()
 document.getElementById('hall').addEventListener('click',()=>{touched=true;if(opened)off();const l=cells.filter(c=>!c.on).sort(()=>Math.random()-.5);l.forEach((c,i)=>setTimeout(()=>on(c),reduce?0:i*45))});
 /* a few people come home by themselves, so the idea is clear before anyone touches it */
 const DEMO=[9,1,22,6,40];
-new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;if(!lit.src){lit.src='assets/home/house-lit.webp';lit.onload=go;vid.preload='auto'}
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;if(!lit.src){lit.src='/assets/home/house-lit.webp';lit.onload=go;vid.preload='auto'}
  if(!seen&&es[0].intersectionRatio>.4){seen=true;o.disconnect();const t=setInterval(()=>{if(touched||demo>=DEMO.length)return clearInterval(t);on(cells[DEMO[demo++]])},700)}},{threshold:[0,.45],rootMargin:'0px'}).observe(box);
 txt()}
 
