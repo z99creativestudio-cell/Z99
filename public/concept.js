@@ -13,7 +13,7 @@ addEventListener('touchend',()=>{if(!still)vids.forEach(v=>{if(v.dataset.on&&v.p
 /* PREVIEW CHECK, removed before going live */
 if(location.hostname.endsWith('vercel.app'))addEventListener('load',()=>setTimeout(async()=>{
 const b=document.createElement('pre');b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99999;background:#fff;color:#000;font:15px/1.4 monospace;padding:12px;max-width:92vw;white-space:pre-wrap';document.body.append(b);
-const v=document.querySelector('video[data-loop]');const L=['CHECK 4'];
+const v=document.querySelector('video[data-loop]');const L=['CHECK 5'];
 try{const r=await fetch(v.currentSrc||v.src,{headers:{Range:'bytes=0-99'}});L.push('file '+r.status+' '+r.headers.get('content-type')+' '+r.headers.get('content-range')+' redirected='+r.redirected)}catch(e){L.push('fetch '+e)}
 try{v.muted=true;await v.play();L.push('play ok')}catch(e){L.push('play '+e.name+' '+e.message)}
-L.push('err '+(v.error?v.error.code+' '+v.error.message:'none')+' net='+v.networkState+' ready='+v.readyState+' t='+v.currentTime.toFixed(1)+' can='+v.canPlayType('video/mp4; codecs="avc1.64001f"'));L.push((v.currentSrc||v.src).split('/').slice(-2).join('/'));b.textContent=L.join('\n')},2500));
+L.push('err '+(v.error?v.error.code+' '+v.error.message:'none')+' net='+v.networkState+' ready='+v.readyState+' t='+v.currentTime.toFixed(1)+' can='+v.canPlayType('video/mp4; codecs="avc1.64001f"'));L.push((v.currentSrc||v.src).split('/').slice(-2).join('/'));if(v.currentTime>0){b.remove();return}b.textContent=L.join('\n')},2500));

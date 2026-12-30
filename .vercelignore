@@ -8,3 +8,4 @@ scripts
 
 !public/assets/brand/*.mp4
 !public/assets/projects/halls/*.mp4
+!public/assets/projects/films/*.mp4

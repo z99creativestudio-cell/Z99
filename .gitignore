@@ -25,4 +25,4 @@ z9-*
 # Website video loops are allowed (small, compressed for web)
 !public/assets/brand/*.mp4
 !public/assets/projects/halls/*.mp4
-!public/assets/projects/concept-films/*.mp4
+!public/assets/projects/films/*.mp4
